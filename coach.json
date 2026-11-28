@@ -1,200 +1,213 @@
 {
-  "generated": "2026-11-21T23:55:00Z",
-  "week": 8,
-  "team": "Fred did four of five sessions with his best lifts yet (trap bar 245 lb, curls and triceps all up) and only the stations 1 to 4 sim left to log. Will got Monday and two hockey games in after the flu, knee 0 at both games, but no run and no Friday for the second week; week 9 has the first full sim, so both of you need a clean Monday to Friday.",
-  "athletes": {
-    "fred": {
-      "headline": "Strongest week yet, sim still to log",
-      "summary": "Monday, Tuesday (done Wednesday), hockey and Friday are logged, knee 0 all week, average RPE 7.8 vs 7.7 last week; the stations 1 to 4 sim is not in yet. Tuesday's 4 x 1 km averaged 5:37 with a 13 s spread, 8 s per km under target, and every lift went up or held. Body weight averaged 158.1 lb, but that includes 163.0 on Monday after the party weekend; the other five weigh-ins average 157.1 and Saturday was 156.4. Week 9 is your first full sim at 85%, so I trimmed Friday's EMOM to 16 min and set Tuesday's pace from your reps.",
-      "strengths": [
-        "Strength is moving: trap bar 245 lb x 6, 6, 5 at RIR 1 (225 lb two weeks ago), Bayesian curls 55 lb (50), incline curls 30 lb x 8 on all 4 sets (27.5), overhead triceps 90 lb (85), and hammer curls finally done, 3 x 8 at 30 lb after two skipped Fridays.",
-        "Intervals: 5:31, 5:39, 5:44, 5:35 for an average of 5:37/km against a 5:45 target, 13 s spread, heart rate 156 to 169 on the watch reps.",
-        "Grip: farmers carry at 70 lb per hand on Monday, above the 2 x 32 kg (70.5 lb) the week 9 EMOM asks for."
-      ],
-      "weaknesses": [
-        "Monday was RPE 9 with 5 s left on the sled (260 lb) and carries, the DB walking lunges before the EMOM burnt your legs, and the cable crunch was skipped.",
-        "Friday's EMOM at 200 m / 20 wall balls / 200 m still left only 5 s, so the engine under fatigue is the limiter, not strength; burpee broad jumps (3:02 for 40 m) and sandbag lunges (2:56 for 48 m) from the week 6 sim are still your biggest race losses.",
-        "Run volume: 4 of the 8 km core target so far (the sim's 4 km is still to come), and no mobility ticks this week; the ankle rocks are what let you sit into wall balls with heels down."
-      ],
-      "tips": [
-        "Saturday's sim is not logged yet. If you do it Sunday, make it the stations 1 to 4 half sim and skip the zone 2 run, so you start week 9 fresh. Saturday's Garmin looks good again: 7.8 h of sleep, resting HR 45, HRV 57 vs 50 average, after two nights under 6 h.",
-        "Wall balls, 20 per minute on Friday: feet just wider than shoulders with toes slightly out, ball high under the chin with elbows under it, an arm's length from the wall, eyes on one spot of the target, and sit straight down with heels flat. Do the technique 2 x 10 slow, then keep that same stance when tired in the EMOM.",
-        "Weight: judge the week without the post party Monday. 157.1 lb on the other five days is on your line (about 156.3 lb this week, 153 lb by end of December). Protein first on the party weekends, no late food after drinking, back on plan Monday."
-      ],
-      "tweaks": [
-        {
-          "week": 10,
-          "day": "Mon",
-          "text": "EMOM back to sled push 280 lb over 24 m and farmers 48 m at 2 x 32 kg, as you asked; back squat 3 x 5 at 165 lb (all 155 sets felt RIR 3+), keep the bar placement the same every set."
-        },
-        {
-          "week": 9,
-          "day": "Sat",
-          "text": "Half sim at race weight on Friday (stations 1 to 4 at full distance): start run 1 at 6:00, not faster, keep every 1 km within 15 s of it, and jog the first 200 m after the burpee broad jumps. Sleds at full race weight: short steady steps, no sprint start, and note how long each 12 m length takes."
-        }
-      ],
-      "loads": {
-        "crunch": 70,
-        "lunge": 44,
-        "dblunge": 30,
-        "carry": 70,
-        "lateral": 22.5,
-        "inclinecurl": 30,
-        "tricepoh": 90,
-        "facepull": 75,
-        "hammercurl": 30,
-        "bayescurl": 55,
-        "wallball": 14,
-        "dbbench": 60,
-        "sledpush": 280,
-        "squat": 165
-      },
-      "unit": "lb",
-      "plan": {
-        "6": {
-          "tue": {
-            "text": "5 x 1 km @ 10k pace of about 5:45/km, 2 min rest\nThen arms block A: Lateral raises 4x12-15, incline DB curls 4x8-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
-            "why": "Last Tuesday's 1 km reps averaged about 5:46/km but spread 55 s (6:10 to 5:15); same pace, every rep even."
-          },
-          "fri": {
-            "text": "Weighted pull ups 3 x 5, DB bench 3 x 8.\nThen arms block B: Face pulls 3x15, Bayesian cable curls 3x10-12, hammer curls 3x10-12\nWall ball technique 2 x 10.\nFinisher: EMOM 16 min: 1) SkiErg 200 m 2) 20 wall balls 3) row 200 m 4) rest",
-            "why": "You found the 150 m / 15 rep EMOM too easy (Oct 16, Oct 23 at 20+) and did 200 m, 20 wall balls, 200 m on Oct 30 at 10-20 s rest."
-          }
-        },
-        "7": {
-          "tue": {
-            "text": "5 x 1 km @ 10k pace of about 5:45/km, 90 s rest\nLegs: 10 burpee broad jumps before rep 2, 20 m sandbag lunges before rep 4\nThen arms block A: Lateral raises 4x12-15, incline DB curls 4x8-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
-            "why": "Your Nov 4 reps averaged 5:45/km but spread 24 s (5:36 to 6:00); same pace, and reps 2 and 4 now start on tired legs like the sim."
-          }
-        },
-        "8": {
-          "tue": {
-            "text": "4 x 1 km @ 10k pace of about 5:45/km, 90 s rest\nLegs: 10 burpee broad jumps before rep 2, 20 m sandbag lunges before rep 4\nThen arms block A: Lateral raises 4x12-15, incline DB curls 4x8-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
-            "why": "Monday was RPE 9 with 5 s left on every EMOM move and burnt legs: one rep less, same 5:45 pace and the same tired legs reps."
-          },
-          "runKm": 14
-        },
-        "9": {
-          "mon": {
-            "text": "Back squat 3 x 5. DB walking lunges 12 kg per hand 3 x 20 m. Cable crunch 3x10. EMOM 16 min (4 rounds, shorter: full sim Saturday): 1) sled push 25 m race weight 2) RowErg 200 m 3) farmers 60 m, 2 x 32 kg (above race weight, grip) 4) rest",
-            "why": "Nov 23, Fred's call: the 4th minute stays a rest minute (sled push and pull at race weight do not fit in a minute yet; his 24 m push took 1:24 in the Nov 22 sim). RowErg replaces the EMOM lunges because the DB walking lunges come first."
-          },
-          "tue": {
-            "text": "6 x 1 km @ race pace of about 5:40/km, 90 s rest\nLegs: 10 burpee broad jumps before rep 2, 24 m sandbag lunges before rep 4\nThen arms block A: Lateral raises 4x12-15, incline DB curls 4x8-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
-            "why": "Monday was RPE 9 and the EMOM failed (stopped at 15:42): 6 reps instead of 7 so your legs are fresh for Friday's full sim. Hold about 5:40 (Nov 18 average 5:37). Lunges 24 m to match your mat."
-          },
-          "runKm": 17
-        },
-        "10": {
-          "mon": {
-            "text": "Back squat 3 x 5. DB walking lunges 12 kg per hand 3 x 24 m. Cable crunch 3x10. EMOM 16 min (4 rounds, lighter until you nail it): 1) sled push 24 m 2) RowErg 200 m 3) farmers 48 m, 2 x 32 kg (above race weight, grip) 4) rest",
-            "why": "Nov 23 you failed the EMOM at 325 lb and 60 m (stopped at 15:42, RPE 9) and asked for sled 280 and farmers 48 m. Repeat this until all 4 rounds have 5 s or more left on every move, then step back up toward race weight. Distances in mat lengths (2 x 12 m, 3 x 16 m)."
-          }
-        }
-      }
+ "generated": "2026-11-28T23:55:00Z",
+ "week": 9,
+ "team": "Both of you did your first sleds at full race weight and distance this week: Fred finished the half sim in 44:40 at RPE 10, Will in 49:53 at RPE 8 with his knee at 0. Fred's gap is burpee broad jumps (6:50 for 80 m), Will's is the sleds (push 5:04, pull 6:03), and Will's burpees (6:25) beat Fred's, so there is something to learn from each other before Dec 12.",
+ "athletes": {
+  "fred": {
+   "headline": "First race weight sleds, burpees now the gap",
+   "summary": "Monday, Tuesday, the upper session (Wednesday) and the half sim (Friday) are done, knee 0 all week, average RPE 8.0 (7.8 last week). The sim at race weight and full distance took 44:40 at RPE 10: sled pull 4:08 for 48 m is close to goal pace, sled push 3:28 is about a minute off, and burpee broad jumps 6:50 for 80 m are 2:30 off, the biggest gap in your race. Next week I keep Monday's lighter EMOM, set Tuesday at 5:40 with the burpees back before rep 2, and swap Friday's 2000 m row for 128 m of burpee broad jumps.",
+   "strengths": [
+    "Sleds at full race weight for the first time: 325 lb push over 48 m in 3:28 and 225 lb pull in 4:08, only about 5 s per 50 m off your 1:25 goal on the pull.",
+    "Tuesday 6 x 1 km at 5:46, 5:39, 5:41, 5:46, 5:45, 5:14, average 5:39/km, with 24 m of sandbag lunges before reps 2 and 4.",
+    "Weight on your line: 156.2 lb average over five weigh-ins (155.6 on Thursday and Friday), about 1 lb under last week without the post party Monday, and 0.5 lb from the plan line."
+   ],
+   "weaknesses": [
+    "Burpee broad jumps: 6:50 for 80 m with heart rate dropping to 134 means you slowed to a walk; goal pace is about 4:19, so this one station is 2:30 of your gap to 1:25.",
+    "Runs fell apart after the sleds: 5:49, 5:49, then 7:00 and 6:54, and on Tuesday you swapped the burpees for lunges, so the tired legs reps skipped your weakest move.",
+    "Monday's EMOM failed at 325 lb (stopped at 15:42, RPE 9), the upper session skipped face pulls, Bayesian curls and the wall ball technique, and there were no mobility ticks again."
+   ],
+   "tips": [
+    "Burpee broad jumps on Dec 12: pick a rhythm you can hold for the whole 80 m (one jump every 4 to 5 s), step the feet in instead of jumping them in, and never stand still between reps. A steady 5:30 beats a fast start and a 6:50.",
+    "Tuesday: 7 x 1 km at 5:40, and hold the last rep at 5:40 too (5:14 last week means the first five had room). Do the 10 burpee broad jumps before rep 2 as written, they are the point.",
+    "Sunday zone 2 run after the party night: 115 to 134 bpm, slow is fine, and two tall glasses of water before you go. Do the 3 mobility moves on Monday morning, the ankle rocks matter for wall balls and lunges."
+   ],
+   "tweaks": [
+    {
+     "week": 10,
+     "day": "Mon",
+     "text": "EMOM at sled push 280 lb over 24 m and farmers 48 m at 2 x 32 kg, as you asked; repeat it until every move leaves 5 s, then we step back toward 325. Back squat 3 x 5 at 165 lb."
     },
-    "will": {
-      "headline": "Knee quiet, now run and Fridays",
-      "summary": "Monday (trap bar, sled, EMOM 12 min) and two hockey games are logged, knee 2 then 0 and 0, average RPE 6.7 vs 5.0 last week. Tuesday's intervals, Friday and the sim are missing, so run km is 0 of the 9 km core target; that is the second week without a Friday. Week 9 has the first full sim, so I brought lunges back gently on Monday, kept Tuesday at 5 reps and shortened Friday's EMOM.",
-      "strengths": [
-        "Knee: 0/10 at both hockey games and 2/10 on Monday even with 10 lunges per leg and a 20 kg bag, down from 7 and 6 three weeks ago.",
-        "Sled push 255 lb in the Monday EMOM, more than your 250 lb sim weight, and trap bar 235 lb at RIR 2 (\"j'aurais pu mettre plus de poids\").",
-        "Recovery data is steady: resting HR 59 to 61 and 6.3 to 8.1 h of sleep on the Apple Watch, body weight 185.6 lb average (184.6 last week)."
-      ],
-      "weaknesses": [
-        "No interval session and no Friday this week, and only one run in two weeks: your runs averaged about 7:05/km in the week 6 sim vs 5:53 goal pace, so running is the biggest part of your 1:25 gap.",
-        "Sandbag lunges (5:00 for 48 m) and burpee broad jumps (3:53 for 40 m) in the week 6 sim are the slowest stations; the arms blocks and pull ups have not been done since Nov 3.",
-        "Monday's EMOM left only 5 s on the sled and the carries while still getting over the flu."
-      ],
-      "tips": [
-        "Lock in your four weekday sessions now: Monday, Tuesday, Thursday hockey, Friday. A second hockey game is extra training, it does not replace the Tuesday run.",
-        "Tuesday: 5 x 1 km at 6:15/km, not faster on rep 1 (last time 6:04 then 6:36 on the last). Even reps beat fast first reps.",
-        "Saturday's full sim at 85% is the first one with all 8 stations at full distance: start run 1 at 6:30, take the burpee broad jumps steady, and log every lap so we get real splits."
-      ],
-      "tweaks": [
-        {
-          "week": 9,
-          "day": "Mon",
-          "text": "Still sick on Sunday: EMOM is 12 min (3 rounds) this Monday and lunges stay 10 kg for 2 x 20 m; if you still feel feverish or the knee goes above 2/10, stop and switch to step ups or skip the EMOM."
-        },
-        {
-          "week": 11,
-          "day": "Sat",
-          "text": "If the knee is 4/10 or more on Dec 12, do 20 step ups per leg instead of the sandbag lunges in the sim; never lunge through it."
-        },
-        {
-          "week": 10,
-          "day": "Tue",
-          "text": "Full 7 x 1 km again at about 6:15/km; if the knee goes above 2/10 after Friday's sim, stop at 5 reps."
-        }
-      ],
-      "loads": {
-        "crunch": 60,
-        "carry": 53,
-        "facepull": 50,
-        "hammercurl": 22.5,
-        "wallball": 14,
-        "lateral": 15,
-        "inclinecurl": 22.5,
-        "tricepoh": 65
-      },
-      "unit": "lb",
-      "plan": {
-        "6": {
-          "mon": {
-            "text": "Trap bar DL 3 x 5 heavy. Cable crunch 3x10. EMOM 16 min (4 rounds), moderate: 1) sled push 20 m (last round at race weight) 2) step ups 10/leg bodyweight 3) farmers carry 50 m, 2 x 28 kg (above race weight, grip) 4) rest",
-            "why": "Right knee 7/10 after Saturday's sim: hack squat out, step ups instead of lunges, until the knee is back under 4."
-          }
-        },
-        "7": {
-          "mon": {
-            "text": "Trap bar DL 3 x 5 heavy. Cable crunch 3x10. EMOM 16 min (4 rounds), moderate: 1) sled push 20 m (last round at race weight) 2) step ups 10/leg bodyweight 3) farmers carry 50 m, 2 x 28 kg (above race weight, grip) 4) rest",
-            "why": "Knee 6/10 on Thursday's run and 3/10 in the sim after 7/10 last Saturday: no walking lunges, step ups instead of lunges until it is checked."
-          },
-          "tue": {
-            "text": "5 x 1 km @ 10k pace of about 6:40/km, 90 s rest\nLegs: 10 burpees (no jump) before rep 2, 10 step ups per leg before rep 4\nThen arms block A: Lateral raises 4x12-15, incline DB curls 4x8-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
-            "why": "Your 1 km reps averaged 6:38 with only 15 s spread; knee safe tired legs work instead of broad jumps and lunges."
-          },
-          "fri": {
-            "text": "Weighted pull ups 2 x 5, DB bench 2 x 8.\nThen arms block B: Face pulls 2x15, Bayesian cable curls 2x10-12, hammer curls 2x10-12\nStation volume: 100 wall balls for time in sets of 25.",
-            "why": "Nov 11 you were tired and sick (\"fatigué et grippé\"), skipped the arms and had knee 3/10: one set less on each lift and 100 wall balls instead of 150, still no lunge block."
-          }
-        },
-        "8": {
-          "mon": {
-            "text": "Trap bar DL 3 x 5 @ 80%. Cable crunch 3x10. EMOM 12 min (3 rounds), normal loads: 1) sled push 20 m 2) step ups 10/leg bodyweight 3) farmers carry 50 m, 2 x 28 kg (above race weight, grip) 4) rest",
-            "why": "Knee 3/10 on Tuesday and 2/10 at hockey, down from 7 and 6: getting better but not gone, so step ups instead of lunges and no walking lunges for one more week."
-          },
-          "tue": {
-            "text": "4 x 1 km @ 10k pace of about 6:20/km, 2 min rest\nThen arms block A, 3 sets each: Lateral raises 3x12-15, incline DB curls 3x8-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
-            "why": "Sick and tired, you still ran 6:19, 6:04, 6:17, 6:17, 6:36 (average 6:19 vs the 6:40 target); hold 6:20 and close the 32 s spread."
-          }
-        },
-        "9": {
-          "mon": {
-            "text": "Back squat 3 x 5. DB walking lunges 10 kg per hand 2 x 20 m. Cable crunch 3x10. EMOM 16 min (4 rounds, shorter: full sim Saturday): 1) sled push 25 m race weight 2) RowErg 200 m 3) farmers 60 m, 2 x 24 kg (race weight, grip) 4) rest",
-            "why": "Nov 23, Fred's call: same EMOM as Fred (16 min, sled push, RowErg, farmers, rest minute), farmers kept at 2 x 24 kg after the flu. Lunges stay light (10 kg, 2 x 20 m)."
-          },
-          "tue": {
-            "text": "5 x 1 km @ race pace of about 6:15/km, 90 s rest\nLegs: 10 burpees (no jump) before rep 2, 10 step ups per leg before rep 4\nThen arms block A: Lateral raises 4x12-15, incline DB curls 4x8-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
-            "why": "No run this week and 5 km last week (6:19 average): 5 reps instead of 7 before the full sim, knee safe tired legs work."
-          },
-          "runKm": 16
-        },
-        "10": {
-          "tue": {
-            "text": "7 x 1 km @ race pace of about 6:15/km, 75 s rest\nLegs: 10 burpees (no jump) before rep 2, 10 step ups per leg before rep 4\nThen arms block A: Lateral raises 4x12-15, EZ bar preacher curls 4x8-12, hammer curls 3x10-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
-            "why": "Nov 24 you ran 5 x 1 km at 6:17 average, only 12 s spread, RPE 6, knee 0: back to the full 7 reps at the same pace, knee safe tired legs work one more week."
-          }
-        }
-      },
-      "answers": {
-        "q20261124223553": {
-          "a": "Yes, you are ready for more. Your 5 x 1 km on Tuesday averaged 6:17 with only 12 s between reps at RPE 6 and no knee pain, so I put next Tuesday back to the full 7 x 1 km at about 6:15/km. Do this Sunday's 40 to 50 min zone 2 run (about 7 km) too, and add distance only on Sundays while the knee stays under 3/10.",
-          "at": "2026-11-26T02:45:00Z"
-        }
-      }
+    {
+     "week": 10,
+     "day": "Fri",
+     "text": "Burpee broad jumps 128 m for time instead of the 2000 m row, in pieces of 32 m (2 lengths of 16 m): same steady rhythm every piece, and note your time per piece."
     }
+   ],
+   "loads": {
+    "crunch": 70,
+    "lunge": 44,
+    "dblunge": 30,
+    "carry": 70,
+    "lateral": 20,
+    "inclinecurl": 30,
+    "tricepoh": 90,
+    "facepull": 75,
+    "hammercurl": 30,
+    "bayescurl": 55,
+    "wallball": 14,
+    "dbbench": 60,
+    "sledpush": 280,
+    "squat": 165
+   },
+   "unit": "lb",
+   "plan": {
+    "6": {
+     "tue": {
+      "text": "5 x 1 km @ 10k pace of about 5:45/km, 2 min rest\nThen arms block A: Lateral raises 4x12-15, incline DB curls 4x8-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
+      "why": "Last Tuesday's 1 km reps averaged about 5:46/km but spread 55 s (6:10 to 5:15); same pace, every rep even."
+     },
+     "fri": {
+      "text": "Weighted pull ups 3 x 5, DB bench 3 x 8.\nThen arms block B: Face pulls 3x15, Bayesian cable curls 3x10-12, hammer curls 3x10-12\nWall ball technique 2 x 10.\nFinisher: EMOM 16 min: 1) SkiErg 200 m 2) 20 wall balls 3) row 200 m 4) rest",
+      "why": "You found the 150 m / 15 rep EMOM too easy (Oct 16, Oct 23 at 20+) and did 200 m, 20 wall balls, 200 m on Oct 30 at 10-20 s rest."
+     }
+    },
+    "7": {
+     "tue": {
+      "text": "5 x 1 km @ 10k pace of about 5:45/km, 90 s rest\nLegs: 10 burpee broad jumps before rep 2, 20 m sandbag lunges before rep 4\nThen arms block A: Lateral raises 4x12-15, incline DB curls 4x8-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
+      "why": "Your Nov 4 reps averaged 5:45/km but spread 24 s (5:36 to 6:00); same pace, and reps 2 and 4 now start on tired legs like the sim."
+     }
+    },
+    "8": {
+     "tue": {
+      "text": "4 x 1 km @ 10k pace of about 5:45/km, 90 s rest\nLegs: 10 burpee broad jumps before rep 2, 20 m sandbag lunges before rep 4\nThen arms block A: Lateral raises 4x12-15, incline DB curls 4x8-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
+      "why": "Monday was RPE 9 with 5 s left on every EMOM move and burnt legs: one rep less, same 5:45 pace and the same tired legs reps."
+     },
+     "runKm": 14
+    },
+    "9": {
+     "mon": {
+      "text": "Back squat 3 x 5. DB walking lunges 12 kg per hand 3 x 20 m. Cable crunch 3x10. EMOM 16 min (4 rounds, shorter: full sim Saturday): 1) sled push 25 m race weight 2) RowErg 200 m 3) farmers 60 m, 2 x 32 kg (above race weight, grip) 4) rest",
+      "why": "Nov 23, Fred's call: the 4th minute stays a rest minute (sled push and pull at race weight do not fit in a minute yet; his 24 m push took 1:24 in the Nov 22 sim). RowErg replaces the EMOM lunges because the DB walking lunges come first."
+     },
+     "tue": {
+      "text": "6 x 1 km @ race pace of about 5:40/km, 90 s rest\nLegs: 10 burpee broad jumps before rep 2, 24 m sandbag lunges before rep 4\nThen arms block A: Lateral raises 4x12-15, incline DB curls 4x8-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
+      "why": "Monday was RPE 9 and the EMOM failed (stopped at 15:42): 6 reps instead of 7 so your legs are fresh for Friday's full sim. Hold about 5:40 (Nov 18 average 5:37). Lunges 24 m to match your mat."
+     },
+     "runKm": 17
+    },
+    "10": {
+     "mon": {
+      "text": "Back squat 3 x 5. DB walking lunges 12 kg per hand 3 x 24 m. Cable crunch 3x10. EMOM 16 min (4 rounds, lighter until you nail it): 1) sled push 24 m 2) RowErg 200 m 3) farmers 48 m, 2 x 32 kg (above race weight, grip) 4) rest",
+      "why": "Nov 23 you failed the EMOM at 325 lb and 60 m (stopped at 15:42, RPE 9) and asked for sled 280 and farmers 48 m. Repeat this until all 4 rounds have 5 s or more left on every move, then step back up toward race weight. Distances in mat lengths (2 x 12 m, 3 x 16 m)."
+     },
+     "tue": {
+      "text": "7 x 1 km @ race pace of about 5:40/km, 75 s rest\nLegs: 10 burpee broad jumps before rep 2, 24 m sandbag lunges before rep 4\nThen arms block A: Lateral raises 4x12-15, EZ bar preacher curls 4x8-12, hammer curls 3x10-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
+      "why": "Nov 24 your 6 reps averaged 5:39 but spread 32 s (5:14 last): same pace, even reps. Burpees stay before rep 2 because they were your slowest station in Friday's sim (6:50 for 80 m); lunges in mat lengths (2 x 12 m)."
+     },
+     "fri": {
+      "text": "Weighted pull ups 3 x 5, OHP 3 x 5. DB bench 3 x 8.\nThen arms block B: Face pulls 3x15, Bayesian cable curls 3x10-12\nWall ball technique 2 x 10.\nStation volume: burpee broad jumps 128 m for time.\nStation volume: sandbag lunges 96 m with 20 kg in 4 pieces.",
+      "why": "Friday's half sim: burpee broad jumps 6:50 for 80 m, 2:30 slower than goal pace, while your RowErg is close to goal. 128 m (8 x 16 m) instead of the 2000 m row, and lunges as 4 x 24 m on your mat."
+     }
+    }
+   }
   },
-  "nightly": "2026-11-26T02:45:00Z"
+  "will": {
+   "headline": "Race weight sleds done, knee quiet",
+   "summary": "Tuesday's intervals, your edited upper session with 4 x 1 km (Thursday) and the half sim (Saturday) are done, knee 0 in all three, average RPE 6.0; Monday was a rest day, so that is the third session you missed in two weeks on a Monday or Friday. The sim at full race weight took 49:53 at RPE 8: sled push 5:04 and sled pull 6:03 for 48 m are your biggest gaps, while burpee broad jumps (6:25 for 80 m) were faster than Fred's. Next week Monday repeats the EMOM you missed (sled 255 lb, row, farmers, rest), Tuesday is 7 x 1 km at 6:15, and Friday's sandbag lunges start at 48 m to test the knee.",
+   "strengths": [
+    "Knee 0/10 in all three sessions, including the sim with 80 m of burpee broad jumps and sleds at 330 and 240 lb.",
+    "Running is back: 13 km this week (5 x 1 km at 6:13 to 6:25, 4 x 1 km at 6:15 to 6:21, then sim runs of 6:33 to 7:11) after two weeks with almost none.",
+    "Burpee broad jumps 6:25 for 80 m, faster than Fred, and the pull ups (assisted 50 lb, down from 55) and DB bench (55 lb x 10) are moving."
+   ],
+   "weaknesses": [
+    "Sleds at race weight: push 5:04 and pull 6:03 for 48 m against a goal of about 2:34 and 4:13 for 50 m, so the sleds hold about 4 min of your 1:25 gap.",
+    "Mondays: no Monday this week and the EMOM has been short or skipped for three weeks, and that is the session that builds the sled strength you are missing.",
+    "Run 3 of the sim was 7:11 after the sled pull, 38 s slower than run 1, and your recovery data on the Apple Watch stopped on Nov 20."
+   ],
+   "tips": [
+    "Make Monday the session you never skip this block: back squat, light lunges and the sled EMOM. Sled push: low hips, arms locked, short fast steps, and never stop, restarting a 330 lb sled costs more than going slow.",
+    "Tuesday: 7 x 1 km at 6:15, same as last week's even reps (12 s spread). Keep the burpees and step ups before reps 2 and 4.",
+    "Run the HYROX Santé shortcut again each morning: your watch data stopped on Nov 20, and it is what tells us when to go easier before the Dec 12 full sim."
+   ],
+   "tweaks": [
+    {
+     "week": 10,
+     "day": "Mon",
+     "text": "Sled push 255 lb (your week 8 EMOM load, 5 s left) over 24 m, RowErg 200 m and farmers 48 m at 2 x 24 kg: race weight sleds take you 2:30 per 24 m right now, so they do not fit in a minute yet."
+    },
+    {
+     "week": 11,
+     "day": "Sat",
+     "text": "If the knee is 4/10 or more on Dec 12, do 20 step ups per leg instead of the sandbag lunges in the sim; never lunge through it."
+    }
+   ],
+   "loads": {
+    "crunch": 60,
+    "carry": 53,
+    "facepull": 50,
+    "hammercurl": 22.5,
+    "wallball": 14,
+    "lateral": 15,
+    "inclinecurl": 22.5,
+    "tricepoh": 65,
+    "sledpush": 255,
+    "dbbench": 60
+   },
+   "unit": "lb",
+   "plan": {
+    "6": {
+     "mon": {
+      "text": "Trap bar DL 3 x 5 heavy. Cable crunch 3x10. EMOM 16 min (4 rounds), moderate: 1) sled push 20 m (last round at race weight) 2) step ups 10/leg bodyweight 3) farmers carry 50 m, 2 x 28 kg (above race weight, grip) 4) rest",
+      "why": "Right knee 7/10 after Saturday's sim: hack squat out, step ups instead of lunges, until the knee is back under 4."
+     }
+    },
+    "7": {
+     "mon": {
+      "text": "Trap bar DL 3 x 5 heavy. Cable crunch 3x10. EMOM 16 min (4 rounds), moderate: 1) sled push 20 m (last round at race weight) 2) step ups 10/leg bodyweight 3) farmers carry 50 m, 2 x 28 kg (above race weight, grip) 4) rest",
+      "why": "Knee 6/10 on Thursday's run and 3/10 in the sim after 7/10 last Saturday: no walking lunges, step ups instead of lunges until it is checked."
+     },
+     "tue": {
+      "text": "5 x 1 km @ 10k pace of about 6:40/km, 90 s rest\nLegs: 10 burpees (no jump) before rep 2, 10 step ups per leg before rep 4\nThen arms block A: Lateral raises 4x12-15, incline DB curls 4x8-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
+      "why": "Your 1 km reps averaged 6:38 with only 15 s spread; knee safe tired legs work instead of broad jumps and lunges."
+     },
+     "fri": {
+      "text": "Weighted pull ups 2 x 5, DB bench 2 x 8.\nThen arms block B: Face pulls 2x15, Bayesian cable curls 2x10-12, hammer curls 2x10-12\nStation volume: 100 wall balls for time in sets of 25.",
+      "why": "Nov 11 you were tired and sick (\"fatigué et grippé\"), skipped the arms and had knee 3/10: one set less on each lift and 100 wall balls instead of 150, still no lunge block."
+     }
+    },
+    "8": {
+     "mon": {
+      "text": "Trap bar DL 3 x 5 @ 80%. Cable crunch 3x10. EMOM 12 min (3 rounds), normal loads: 1) sled push 20 m 2) step ups 10/leg bodyweight 3) farmers carry 50 m, 2 x 28 kg (above race weight, grip) 4) rest",
+      "why": "Knee 3/10 on Tuesday and 2/10 at hockey, down from 7 and 6: getting better but not gone, so step ups instead of lunges and no walking lunges for one more week."
+     },
+     "tue": {
+      "text": "4 x 1 km @ 10k pace of about 6:20/km, 2 min rest\nThen arms block A, 3 sets each: Lateral raises 3x12-15, incline DB curls 3x8-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
+      "why": "Sick and tired, you still ran 6:19, 6:04, 6:17, 6:17, 6:36 (average 6:19 vs the 6:40 target); hold 6:20 and close the 32 s spread."
+     }
+    },
+    "9": {
+     "mon": {
+      "text": "Back squat 3 x 5. DB walking lunges 10 kg per hand 2 x 20 m. Cable crunch 3x10. EMOM 16 min (4 rounds, shorter: full sim Saturday): 1) sled push 25 m race weight 2) RowErg 200 m 3) farmers 60 m, 2 x 24 kg (race weight, grip) 4) rest",
+      "why": "Nov 23, Fred's call: same EMOM as Fred (16 min, sled push, RowErg, farmers, rest minute), farmers kept at 2 x 24 kg after the flu. Lunges stay light (10 kg, 2 x 20 m)."
+     },
+     "tue": {
+      "text": "5 x 1 km @ race pace of about 6:15/km, 90 s rest\nLegs: 10 burpees (no jump) before rep 2, 10 step ups per leg before rep 4\nThen arms block A: Lateral raises 4x12-15, incline DB curls 4x8-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
+      "why": "No run this week and 5 km last week (6:19 average): 5 reps instead of 7 before the full sim, knee safe tired legs work."
+     },
+     "runKm": 16
+    },
+    "10": {
+     "tue": {
+      "text": "7 x 1 km @ race pace of about 6:15/km, 75 s rest\nLegs: 10 burpees (no jump) before rep 2, 10 step ups per leg before rep 4\nThen arms block A: Lateral raises 4x12-15, EZ bar preacher curls 4x8-12, hammer curls 3x10-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
+      "why": "Nov 24 you ran 5 x 1 km at 6:17 average, only 12 s spread, RPE 6, knee 0: back to the full 7 reps at the same pace, knee safe tired legs work one more week."
+     },
+     "mon": {
+      "text": "Back squat 3 x 5. DB walking lunges 10 kg per hand 2 x 24 m. Cable crunch 3x10. EMOM 16 min (4 rounds): 1) sled push 24 m 2) RowErg 200 m 3) farmers 48 m, 2 x 24 kg (race weight, grip) 4) rest",
+      "why": "You skipped Monday this week, so this is week 9's Monday again in Fred's format (3 moves and a rest minute), lunges kept light for the knee and distances in mat lengths."
+     },
+     "fri": {
+      "text": "Weighted pull ups 3 x 5, OHP 3 x 5. DB bench 3 x 8.\nThen arms block B: Face pulls 3x15, Bayesian cable curls 3x10-12\nStation volume: RowErg 2000 m for time.\nStation volume: sandbag lunges 48 m with 20 kg in 2 pieces.",
+      "why": "First sandbag lunge block since your knee was 7/10 on Oct 31: half the distance (2 x 24 m) while the knee is 0; stop at any pain of 4/10."
+     }
+    }
+   },
+   "answers": {
+    "q20261124223553": {
+     "a": "Yes, you are ready for more. Your 5 x 1 km on Tuesday averaged 6:17 with only 12 s between reps at RPE 6 and no knee pain, so I put next Tuesday back to the full 7 x 1 km at about 6:15/km. Do this Sunday's 40 to 50 min zone 2 run (about 7 km) too, and add distance only on Sundays while the knee stays under 3/10.",
+     "at": "2026-11-26T02:45:00Z"
+    }
+   }
+  }
+ },
+ "nightly": "2026-11-26T02:45:00Z"
 }
