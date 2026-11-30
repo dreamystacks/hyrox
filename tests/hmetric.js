@@ -15,6 +15,12 @@ for(const k of ks){await p.click(`#health [data-hm="${k}"]`);await p.clock.runFo
  if(k==='rhr'){await p.click('[data-hmr="7"]');await p.clock.runFor(200);const n7=await p.$$eval('#hmBody .hm-svg circle',e=>e.length);await p.click('[data-hmr="all"]');await p.clock.runFor(200);const na=await p.$$eval('#hmBody .hm-svg circle',e=>e.length);ok(n7===7&&na===40,W+' ranges 7 d and All: '+n7+'/'+na);
   const bx=await p.locator('#hmBody .hm-svg').boundingBox();await p.mouse.click(bx.x+bx.width*.15,bx.y+bx.height/2);await p.clock.runFor(200);ok(/Oct|Nov/.test(await p.locator('#hmBody .hm-read').innerText()),W+' tap picks a day: '+(await p.locator('#hmBody .hm-read').innerText()).replace(/\n/g,' '));
   if(W===390)await p.screenshot({path:'/tmp/hm_rhr.png'})}
+ if(k==='sleep'){const r1=await p.evaluate(()=>({hero:document.querySelector('.hm-hero b').textContent,ticks:[...document.querySelectorAll('#hmBody .hm-svg text')].map(t=>t.textContent)}));
+  ok(r1.hero.startsWith('83')||/^\d{2}/.test(r1.hero),W+' sleep opens on the score: '+r1.hero);ok(r1.ticks.every(t=>!/-|:-/.test(t)),W+' sleep axis has no negative or broken labels: '+r1.ticks.slice(0,4));
+  const ys=await p.evaluate(()=>[...document.querySelectorAll('#hmBody .hm-svg text')].slice(0,4).map(t=>+t.textContent).filter(x=>!isNaN(x)));ok(ys.length===4&&Math.max(...ys)<=100&&Math.min(...ys)>=50,W+' score axis at scale: '+ys);
+  await p.click('[data-hmsv="h"]');await p.clock.runFor(200);const r2=await p.evaluate(()=>({hero:document.querySelector('.hm-hero b').textContent,ticks:[...document.querySelectorAll('#hmBody .hm-svg text')].slice(0,4).map(t=>t.textContent)}));
+  ok(/^\d:\d\d/.test(r2.hero)&&r2.ticks.every(t=>/^\d{1,2}:\d\d$/.test(t))&&r2.ticks.every(t=>+t.split(':')[0]<=10),W+' Hours toggle: '+r2.hero+' axis '+r2.ticks);
+  if(W===390)await p.screenshot({path:'/tmp/hm_sleep.png'});await p.click('[data-hmsv="s"]');await p.clock.runFor(200)}
  if(k==='bb'&&W===390)await p.screenshot({path:'/tmp/hm_bb.png'});
  await p.click('#closeHm');await p.clock.runFor(300);ok(!(await p.evaluate(()=>$('hmModal').classList.contains('show'))),W+' '+k+': closes')}
 await p.close()}
