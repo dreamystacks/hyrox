@@ -8,7 +8,7 @@ const thuRow=p=>p.evaluate(()=>{showView('plan');const c=[...document.querySelec
 for(const who of ['fred','will']){const p=await open(who,'2026-11-23T18:00:00');await p.clock.runFor(500);
  const r=await thuRow(p);ok(/Rest day No hockey this week/.test(r)&&!/Hockey\b(?! this)/.test(r.replace('No hockey','')),who+': week 9 Thursday row is a rest day: '+r);
  ok(/Sessions\s*0\s*\/\s*4/.test(await p.evaluate(()=>document.querySelector('#weekTrack').innerText.replace(/\s+/g,' '))),who+': hockey not counted in the week sessions');
- ok(await p.evaluate(()=>!canLog('Thu',rawFor(PLAN[8],'thu','Thu'),PLAN[8])&&canLog('Thu',rawFor(PLAN[9],'thu','Thu'),PLAN[9])),who+': week 10 keeps hockey');await p.close()}
+ ok(await p.evaluate(()=>!canLog('Thu',rawFor(PLAN[8],'thu','Thu'),PLAN[8])&&canLog('Thu',rawFor(PLAN[10],'thu','Thu'),PLAN[10])),who+': week 11 keeps hockey');ok(await p.evaluate(w=>canLog('Thu',rawFor(PLAN[9],'thu','Thu'),PLAN[9])===(w!=='fred'),who),who+': week 10 hockey only off for Fred (v233 Gaspesie)');await p.close()}
 {const p=await open('fred','2026-11-26T08:00:00');const t=await p.evaluate(()=>document.querySelector('#today').innerText);ok(/Recovery day/.test(t)&&!/Log hockey/.test(t),'Thursday Today shows a recovery day, no hockey');await p.close()}
 {const p=await open('grady','2026-11-23T18:00:00');await p.clock.runFor(500);ok(/Hockey/.test(await thuRow(p)),'Grady keeps hockey');await p.close()}
 ok(!errs.length,'no page errors '+errs.join(' | '));await b.close();console.log(f?f+' FAILED':'all ok');process.exit(f?1:0)})();
