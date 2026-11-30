@@ -192,12 +192,12 @@
       "why": "Nov 24 you ran 5 x 1 km at 6:17 average, only 12 s spread, RPE 6, knee 0: back to the full 7 reps at the same pace, knee safe tired legs work one more week."
      },
      "mon": {
-      "text": "Back squat 3 x 5. DB walking lunges 10 kg per hand 2 x 24 m. Cable crunch 3x10. EMOM 16 min (4 rounds): 1) sled push 24 m 2) RowErg 200 m 3) farmers 48 m, 2 x 24 kg (race weight, grip) 4) rest",
-      "why": "You skipped Monday this week, so this is week 9's Monday again in Fred's format (3 moves and a rest minute), lunges kept light for the knee and distances in mat lengths."
+      "text": "Back squat 3 x 5. DB walking lunges 10 kg per hand 3 x 24 m. Cable crunch 3x10. EMOM 16 min (4 rounds): 1) sled push 24 m 2) RowErg 200 m 3) farmers 48 m, 2 x 24 kg (race weight, grip) 4) rest",
+      "why": "You skipped Monday last week, so this is week 9's Monday again in Fred's format (3 moves and a rest minute). Lunges go to 3 x 24 m at 10 kg because you asked for more lunge work and the knee was 0/10 in all four sessions since Nov 24."
      },
      "fri": {
-      "text": "Weighted pull ups 3 x 5, OHP 3 x 5. DB bench 3 x 8.\nThen arms block B: Face pulls 3x15, Bayesian cable curls 3x10-12\nStation volume: RowErg 2000 m for time.\nStation volume: sandbag lunges 48 m with 20 kg in 2 pieces.",
-      "why": "First sandbag lunge block since your knee was 7/10 on Oct 31: half the distance (2 x 24 m) while the knee is 0; stop at any pain of 4/10."
+      "text": "Weighted pull ups 3 x 5, OHP 3 x 5. DB bench 3 x 8.\nThen arms block B: Face pulls 3x15, Bayesian cable curls 3x10-12\nStation volume: 100 wall balls for time in sets of 25.\nStation volume: sandbag lunges 48 m with 20 kg in 2 pieces.",
+      "why": "You asked for wall ball and lunge work (Nov 29): 100 wall balls in sets of 25 instead of the 2000 m row. Sandbag lunges stay at half distance (2 x 24 m) as the first block since your knee was 7/10 on Oct 31; stop at any pain of 4/10."
      }
     }
    },
@@ -205,9 +205,13 @@
     "q20261124223553": {
      "a": "Yes, you are ready for more. Your 5 x 1 km on Tuesday averaged 6:17 with only 12 s between reps at RPE 6 and no knee pain, so I put next Tuesday back to the full 7 x 1 km at about 6:15/km. Do this Sunday's 40 to 50 min zone 2 run (about 7 km) too, and add distance only on Sundays while the knee stays under 3/10.",
      "at": "2026-11-26T02:45:00Z"
+    },
+    "q20261129213029": {
+     "a": "Done. Friday's 2000 m row is now 100 wall balls for time in sets of 25, Monday's DB walking lunges go to 3 x 24 m, and Saturday's half sim has wall balls and sandbag lunges too, so stop any lunge at 4/10 knee pain. For more running, Tuesday is the full 7 x 1 km at 6:15, and make Sunday longer and slower: today's 4 km at 5:52 with avg HR 145 was above zone 2 (115 to 134), so aim for 40 to 50 min and about 7 km at a pace that keeps you under 134.",
+     "at": "2026-11-30T02:45:00Z"
     }
    }
   }
  },
- "nightly": "2026-11-26T02:45:00Z"
+ "nightly": "2026-11-30T02:45:00Z"
 }
