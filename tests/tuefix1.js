@@ -1,0 +1,14 @@
+// v236: Fred's Dec 1 Run + Arms (7 treadmill reps, burpees done) and the import rules. node tests/tuefix1.js
+const {chromium}=require('playwright'),path=require('path');const URL='file://'+path.resolve(__dirname,'../index.html');
+let f=0;const ok=(c,m)=>{if(!c){f++;console.log('FAIL',m)}else console.log('ok  ',m)};
+const NT="Workout 1:20:16 · 5/6 exercises done\nRuns: 5:45 / 5:34 / 5:42 / 5:33 / 5:33\nRep starts: 0:00 / 8:13 / 21:38 / 29:31 / 36:18 / 43:08\nLegs done: before rep 2 not reached (10 burpee broad jumps) · before rep 4 24 m sandbag lunges (2×12 m)\nLaps: 0:44 (101) / 5:45 (139) / 1:15 (133) / 0:52 (118) / 5:35 (148) / 1:15 (138) / 5:34 (148) / 1:15 (151) / 1:01 (155) / 5:42 (156) / 1:15 (146) / 5:33 (152) / 1:15 (146) / 5:33 (152) / 1:15 (147) / 5:09 (157) / 0:57 (162)\nRep HR: 139 / 148 / 156 / 152 / 152\nGarmin added after the workout (watch times kept)";
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM||'/opt/pw-browsers/chromium'});const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(nt=>{localStorage.setItem('hrx_active_athlete','fred');localStorage.setItem('hrx_migrated','1');if(!sessionStorage.getItem('s')){sessionStorage.setItem('s',1);localStorage.setItem('hrx_fred_logs_v2',JSON.stringify([{id:'1796160441594',athlete:'fred',date:'2026-12-01',week:10,session:'Tue: Run + arms A',duration:80,distance:5,pace:'5:38',rpe:8,notes:nt}]))}},NT);
+await p.clock.install({time:new Date('2026-12-01T17:00:00')});await p.goto(URL);await p.clock.runFor(5000);
+const r=await p.evaluate(()=>{const x=getLogs().find(z=>z.id==='1796160441594');return{d:x.distance,p:x.pace,runs:(x.notes.match(/^Runs: .*$/m)||[''])[0],legs:legsDoneOf(x),dirty:JSON.stringify(JSON.parse(localStorage.getItem('hrx_dirty_v1')||'{}')).includes('1796160441594')}});
+ok(r.runs==='Runs: 5:45 / 5:35 / 5:34 / 5:42 / 5:33 / 5:33 / 5:09'&&r.d===7&&r.p==='5:33','7 reps, 7 km, 5:33 '+r.runs);
+ok(/burpee/.test(r.legs[2])&&!/not reached/.test(r.legs[2]),'burpees before rep 2 done: '+r.legs[2]);ok(r.dirty,'queued for sync');
+await p.reload();await p.clock.runFor(4000);ok(await p.evaluate(()=>(getLogs().find(z=>z.id==='1796160441594').notes.match(/Rebuilt from the watch laps/g)||[]).length===1),'applies once');
+const card=await p.evaluate(()=>{showView('today');return document.querySelector('#today').innerText});ok(/7 km|7\.0 km/.test(card)&&!/not reached/.test(card),'Today report card shows 7 km and no not reached');
+ok(await p.evaluate(()=>legsFromWatch('Legs done: before rep 2 not reached (10 burpee broad jumps) · before rep 4 skipped (24 m lunges)',{2:52})==='Legs done: before rep 2 10 burpee broad jumps (watch 0:52) · before rep 4 skipped (24 m lunges)'),'legsFromWatch only flips blocks the watch saw');
+ok(!errs.length,'no page errors '+errs.join('|'));await b.close();console.log(f?f+' FAILED':'all ok');process.exit(f?1:0)})();
