@@ -122,8 +122,8 @@
    "tweaks": [
     {
      "week": 10,
-     "day": "Mon",
-     "text": "Sled push 255 lb (your week 8 EMOM load, 5 s left) over 24 m, RowErg 200 m and farmers 48 m at 2 x 24 kg: race weight sleds take you 2:30 per 24 m right now, so they do not fit in a minute yet."
+     "day": "Fri",
+     "text": "Knee 5/10 on Wednesday: Friday is the 2000 m row with no wall balls or lunges, and if the knee is still 3/10 or more on Saturday, skip the sim's sandbag lunges and wall balls (do the runs, row and farmers only); pain that stays or changes how you walk needs a physio before Dec 12."
     },
     {
      "week": 11,
@@ -196,8 +196,8 @@
       "why": "You skipped Monday last week, so this is week 9's Monday again in Fred's format (3 moves and a rest minute). Lunges go to 3 x 24 m at 10 kg because you asked for more lunge work and the knee was 0/10 in all four sessions since Nov 24."
      },
      "fri": {
-      "text": "Weighted pull ups 3 x 5, OHP 3 x 5. DB bench 3 x 8.\nThen arms block B: Face pulls 3x15, Bayesian cable curls 3x10-12\nStation volume: 100 wall balls for time in sets of 25.\nStation volume: sandbag lunges 48 m with 20 kg in 2 pieces.",
-      "why": "You asked for wall ball and lunge work (Nov 29): 100 wall balls in sets of 25 instead of the 2000 m row. Sandbag lunges stay at half distance (2 x 24 m) as the first block since your knee was 7/10 on Oct 31; stop at any pain of 4/10."
+      "text": "Weighted pull ups 3 x 5, OHP 3 x 5. DB bench 3 x 8.\nThen arms block B: Face pulls 3x15, Bayesian cable curls 3x10-12\nStation volume: RowErg 2000 m for time.",
+      "why": "Wednesday you stopped the 1 km reps at 5 km with knee pain 5/10 (\"j'avais mal au genou\"): no wall balls or sandbag lunges this Friday, the 2000 m row keeps the engine work without loading the knee."
      }
     }
    },
@@ -213,5 +213,5 @@
    }
   }
  },
- "nightly": "2026-12-01T02:45:00Z"
+ "nightly": "2026-12-03T02:45:00Z"
 }
