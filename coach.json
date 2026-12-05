@@ -29,8 +29,8 @@
     },
     {
      "week": 10,
-     "day": "Fri",
-     "text": "Lighter Friday night: burpee broad jumps 96 m for time in 3 pieces of 32 m, no sandbag lunges, so your legs are there for Saturday's sim."
+     "day": "Sat",
+     "text": "Two short nights after Gaspésie (4 h and 3.6 h sleep, HRV 24 vs your usual 46 to 50): run Saturday's half sim at a controlled 75% as written, runs about 6:00/km, not a test; if you wake up after another short night, stop after 3 rounds and keep every run at 1 km."
     }
    ],
    "loads": {
@@ -213,5 +213,5 @@
    }
   }
  },
- "nightly": "2026-12-03T02:45:00Z"
+ "nightly": "2026-12-05T02:45:00Z"
 }
