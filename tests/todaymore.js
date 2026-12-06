@@ -17,4 +17,8 @@ ok(!p.errs.length,'no page errors '+p.errs.join('|'));await p.close();
 const sun={...fri,id:'2',session:'Sun: Optional easy run',duration:40,savedAt:'2026-12-06T16:00:00Z'};
 p=await open([fri,sun]);ok(await p.locator('#today .td-more').count()===0,'no card once the Sunday run is logged');await p.close();
 p=await open([{...fri,date:'2026-12-04'}]);ok(await p.locator('#today .td-more').count()===0,'nothing logged today: normal session card, no extra card');await p.close();
+
+// v239: Import from Garmin on the card when sync is set up
+p=await open([fri]);await p.evaluate(()=>{window.syncCfg=()=>({url:'x',key:'y'});renderToday()});await p.clock.runFor(300);
+ok(await p.locator('#today .td-more [data-gimp="10|6|2026-12-06"]').count()===1,'Import from Garmin on the Still planned today card, for Sunday');await p.close();
 await b.close();console.log(f?f+' FAILED':'all ok');process.exit(f?1:0)})();
