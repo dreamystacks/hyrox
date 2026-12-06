@@ -1,0 +1,21 @@
+// v241 (Fred, Dec 6): heart rate and pace section on run report cards. node tests/hrins.js
+const {chromium}=require('playwright'),path=require('path'),fs=require('fs');const URL='file://'+path.resolve(__dirname,'../index.html');
+let f=0;const ok=(c,m)=>{if(!c){f++;console.log('FAIL',m)}else console.log('ok  ',m)};
+const sun1={id:'a1',date:'2026-11-29',session:'Sun: Optional easy run',duration:40,distance:5.5,pace:'7:16',rpe:3,knee:0,stations:'',notes:'Run: 5.5 km in 40:00 (7:16/km) · avg HR 140',savedAt:'2026-11-29T18:00:00Z',updatedAt:'2026-11-29T18:00:00Z'};
+const sun2={id:'a2',date:'2026-12-06',session:'Sun: Optional easy run',duration:49,distance:6.38,pace:'7:44',rpe:3,knee:0,stations:'',notes:'Run: 6.38 km in 49:24 (7:44/km) · avg HR 122 · treadmill\nLaps: 13:01 (131) / 0:08 (121) / 15:46 (126) / 12:46 (129) / 7:17 (131)\nGarmin: 25314198940 · Treadmill Running · avg HR 129 · max HR 140 · 459 kcal · 49 min',savedAt:'2026-12-06T20:00:00Z',updatedAt:'2026-12-06T20:00:00Z'};
+const sim={id:'a3',date:'2026-12-05',session:'Sat: HYROX sim',duration:35,distance:4,pace:'6:10',rpe:9,knee:0,stations:'RowErg 2:42',notes:'Sim week 10 · total 36:06\nRuns: 5:55 / 6:10 / 6:22 / 6:07\nSeg HR: Run 141 · RowErg 142 · Run 159 · Farmers carry 170 · Run 168 · Sandbag lunges 174 · Run 185 · Wall balls 146\nHR zones: 120/300/600/900/240',savedAt:'2026-12-05T20:00:00Z',updatedAt:'2026-12-05T20:00:00Z'};
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM||'/opt/pw-browsers/chromium'});const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(L=>{localStorage.setItem('hrx_active_athlete','fred');localStorage.setItem('hrx_migrated','1');localStorage.setItem('hrx_fred_logs_v2',JSON.stringify(L))},[sun1,sun2,sim]);
+await p.clock.install({time:new Date('2026-12-06T15:10:00')});await p.goto(URL);await p.clock.runFor(5000);
+const t=await p.locator('#today .hz').first().innerText().catch(()=>'');
+ok(/Heart rate and pace/.test(t)&&/100% easy/.test(t),'Today run card: section with 100% easy (laps)');
+ok(/Z2 Easy/.test(t)&&/115 to 134/.test(t),'zone row with range');
+ok(/Drift/.test(t),'drift line');ok(/heartbeats per km/.test(t)&&/vs Nov 29/.test(t),'beats per km vs last easy run '+(t.match(/[▲▼] [\d.]+% vs Nov 29/)||[''])[0]);
+ok(/lap averages/.test(t),'source note for laps');
+const r=await p.evaluate(()=>{const L=JSON.parse(localStorage.getItem('hrx_fred_logs_v2'));const s=L.find(x=>x.id==='a3');const h=hrInsightHTML(s,'fred');return{h,z:hrZoneLine('1796000000|100,120,140,160,180,30'),k:hrZoneOf(134)+','+hrZoneOf(135)+','+hrZoneOf(172)}});
+ok(/in Z4\+/.test(r.h)&&/rose from <b>141<\/b> to <b>185<\/b>/.test(r.h),'sim: Z4+ time and run HR rise');
+ok(r.z==='HR zones: 5/5/5/5/5'&&r.k==='1,2,4','zone math');
+ok(!/HR zones/.test(await p.locator('#today').innerText()),'HR zones line hidden');
+await p.locator('#today .hz').first().scrollIntoViewIfNeeded();await p.screenshot({path:'/tmp/hz.png'});
+ok(/HR zones:/.test(fs.readFileSync(path.resolve(__dirname,'../coach/PROMPT.md'),'utf8')),'coach prompt');
+ok(!errs.length,'no page errors '+errs.join('|'));await b.close();console.log(f?f+' FAILED':'all ok');process.exit(f?1:0)})();
