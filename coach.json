@@ -31,6 +31,11 @@
      "week": 11,
      "day": "Sat",
      "text": "First full sim at 85%: runs 5:50 to 6:00, and if the knee goes to 4/10 or more, do 20 step ups per leg instead of the sandbag lunges and finish the rest."
+    },
+    {
+     "week": 11,
+     "day": "Fri",
+     "text": "Wednesday upper comes 3 days after today's make up: Bayesian curls stay at 50 lb (today the last set was 7 reps at RIR 0), DB bench 60 lb until all 3 sets reach 8, and do the 2 x 10 wall ball technique sets you skipped today."
     }
    ],
    "loads": {
@@ -42,7 +47,7 @@
     "tricepoh": 90,
     "facepull": 75,
     "hammercurl": 30,
-    "bayescurl": 55,
+    "bayescurl": 50,
     "wallball": 14,
     "dbbench": 60,
     "sledpush": 280,
@@ -235,5 +240,5 @@
    }
   }
  },
- "nightly": "2026-12-05T02:45:00Z"
+ "nightly": "2026-12-07T02:45:00Z"
 }
