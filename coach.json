@@ -34,6 +34,11 @@
     },
     {
      "week": 11,
+     "day": "Tue",
+     "text": "HRV status is LOW this week, so run the 3 x 2 km at 5:40, not 5:35, and keep all three reps within 10 s; the goal is Saturday, not this session."
+    },
+    {
+     "week": 11,
      "day": "Fri",
      "text": "Wednesday upper comes 3 days after today's make up: Bayesian curls stay at 50 lb (today the last set was 7 reps at RIR 0), DB bench 60 lb until all 3 sets reach 8, and do the 2 x 10 wall ball technique sets you skipped today."
     }
@@ -110,8 +115,8 @@
       "why": "You missed every EMOM move at sled 280 lb on Nov 30 (RPE 9) and Saturday is the first full sim: same moves and loads, 3 rounds instead of 4, rest minute kept. DB lunges go up to 35 lb (15 kg) because all sets were done at RIR 2."
      },
      "tue": {
-      "text": "3 x 2 km @ race pace of about 5:35/km, 2 min rest\nThen arms block A: Lateral raises 4x12-15, EZ bar preacher curls 4x8-12, hammer curls 3x10-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
-      "why": "Dec 1 your 7 x 1 km averaged 5:33 with reps 1 to 6 within 12 s: hold that pace over 2 km and keep the last rep even (5:09 last week means the first ones had room)."
+      "text": "3 x 2 km @ race pace of about 5:40/km, 2 min rest\nThen arms block A: Lateral raises 4x12-15, EZ bar preacher curls 4x8-12, hammer curls 3x10-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
+      "why": "Dec 7: Garmin HRV status LOW (7 day average 43 vs your usual 49 to 50 after the Gaspésie nights) and the EMOM missed on every move again at RPE 8: same 3 x 2 km, 5 s per km easier so Saturday's full sim gets fresh legs."
      }
     }
    }
@@ -240,5 +245,5 @@
    }
   }
  },
- "nightly": "2026-12-07T02:45:00Z"
+ "nightly": "2026-12-08T02:45:00Z"
 }
