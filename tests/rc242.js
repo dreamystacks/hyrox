@@ -1,0 +1,21 @@
+// v242 report card rework: one compact stat grid (no group titles), sections split by hairlines, compact calories with one stacked bar,
+// lift rows on two lines (name + tag, then load and sets, then ♥ per set), Fred's Dec 7 leg press rename once. node tests/rc242.js
+const {chromium}=require('playwright'),path=require('path');const URL='file://'+path.resolve(__dirname,'../index.html');
+let f=0;const ok=(c,m)=>{if(!c){f++;console.log('FAIL',m)}else console.log('ok  ',m)};
+const NT="Workout 49:53 · 4/4 exercises done\nLoads (lb): Back squat 278 [225x10/225x10/278x15] (3/3 · RIR 3+) · DB walking lunge 35 (3/3 · RIR 2) · Cable crunch 65 [65x12/65x12/65x12] (3/3 · RIR 2) · Sled push 280 (missed) · Farmers carry 53 (missed)\nPlan: coach adjusted (week 11)\nSet times @1796692706: Back squat 866/1005/1250 · DB walking lunge 384/513/695 · Cable crunch 0/97/188\nBack squat: Back squat rack was taken so i did some leg press with the totan weight and reps inputed above.\nEMOM 12′: done in 12:00\nGarmin: 25326374135+25326456682 · Strength + W11 Mon EMOM 12 · avg HR 129 · max HR 184 · 420 kcal · 43 min\nSet HR: Back squat 130/132/140 · DB walking lunge 155/155/164 · Cable crunch -/97/113";
+const LOGS=[{id:'1796695602134',athlete:'fred',date:'2026-12-07',session:'Mon: Lower + sled',duration:50,rpe:8,knee:1,notes:NT,updatedAt:'2026-12-08T02:07:04Z',savedAt:'2026-12-08T02:06:42Z'},
+ {id:'1796000000000',athlete:'fred',date:'2026-11-30',session:'Mon: Lower + sled',duration:50,rpe:9,notes:'Loads (lb): Back squat 155 (3/3 · RIR 2)',updatedAt:'2026-12-01T02:00:00Z',savedAt:'2026-12-01T02:00:00Z'}];
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM||'/opt/pw-browsers/chromium'});const errs=[];
+for(const W of [390,360]){const p=await b.newPage({viewport:{width:W,height:844}});p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(L=>{localStorage.setItem('hrx_active_athlete','fred');localStorage.setItem('hrx_migrated','1');localStorage.setItem('hrx_fred_logs_v2',JSON.stringify(L));
+ localStorage.setItem('hrx_fred_gcal_v2',JSON.stringify({'25326374135':211,'25326456682':209}));localStorage.setItem('hrx_fred_gmin_v2',JSON.stringify({'25326374135':26,'25326456682':16}))},LOGS);
+await p.clock.install({time:new Date('2026-12-07T21:10:00')});await p.goto(URL);await p.clock.runFor(5000);await p.clock.runFor(2000);await p.waitForTimeout(300);
+const r=await p.evaluate(()=>{const c=document.querySelector('#today .rc2');if(!c)return null;const st=[...c.querySelectorAll('.rc-kp .rc-st')].map(e=>e.getBoundingClientRect());return{txt:c.innerText.replace(/\s+/g,' '),n:st.length,grp:c.querySelectorAll('.rc-gh').length,row1:st.filter(q=>Math.abs(q.top-st[0].top)<2).length,over:c.scrollWidth>c.clientWidth+1,lift:[...c.querySelectorAll('.rc-l2')].map(e=>e.textContent.replace(/\s+/g,' ')),bar:c.querySelectorAll('.rc-cbar i').length,lines:[...c.querySelectorAll('.rc-sec')].filter(e=>getComputedStyle(e).borderTopStyle==='solid').length,h:Math.round(c.getBoundingClientRect().height),logs:JSON.parse(localStorage.getItem('hrx_fred_logs_v2')).find(x=>x.id==='1796695602134').notes}});
+ok(r&&r.n===5&&r.grp===0,W+': five stat cells in one grid, no group titles');ok(r&&r.row1===3,W+': three stat cells per row');ok(r&&!r.over,W+': no horizontal overflow');
+ok(r&&r.bar===2&&/Lifts · 26 min 211 kcal 8.1 \/ min/.test(r.txt),W+': calories as one stacked bar and one line per part');
+ok(r&&/^Leg press ?New ?225×10/.test(r.lift[0]||'')&&/♥ 130 · 132 · 140/.test(r.lift[0]),W+': lift row: name and tag, then the sets, then ♥ per set');
+ok(r&&/DB walking lunge/.test(r.lift[1]||'')&&/35 lb · 3/.test(r.lift[1]),W+': same weight lifts read load · sets');
+ok(r&&r.lines>=3,W+': sections split by hairlines');
+ok(r&&/^Loads \(lb\): Leg press 278 \[/m.test(r.logs)&&/Set HR: Leg press /.test(r.logs)&&/^Leg press: Back squat rack/m.test(r.logs),W+': Dec 7 back squat renamed to leg press');
+console.log(W,'card height',r&&r.h);await p.addStyleTag({content:'.bottombar{display:none!important}'});await p.screenshot({path:`/tmp/rc/rc${W}.png`,fullPage:true});await p.close()}
+ok(!errs.length,'no page errors '+errs.join(' | '));await b.close();console.log(f?f+' FAILED':'all ok');process.exit(f?1:0)})();
