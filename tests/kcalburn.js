@@ -10,8 +10,8 @@ await p.evaluate(()=>showView('health'));await p.clock.runFor(800);
 const row=await p.evaluate(()=>{const e=document.querySelector('#health [data-hm="cal"]');return e&&e.innerText.replace(/\s+/g,' ')});
 ok(row&&/^Calories 2,\d{3} out · normal 2,\d{3}/.test(row),W+': Health row with yesterday and the normal: '+row);
 await p.click('#health [data-hm="cal"]');await p.clock.runFor(400);
-const r=await p.evaluate(()=>({t:$('hmTitle').textContent,hero:document.querySelector('.hm-hero').innerText,svg:!!document.querySelector('#hmBody .hm-svg'),st:document.querySelectorAll('#hmBody .hm-st div').length,hist:[...document.querySelectorAll('#hmBody .hm-hr')].map(x=>x.textContent.replace(/\s+/g,' ')),ov:document.querySelector('#hmModal .sheet').scrollWidth>document.querySelector('#hmModal .sheet').clientWidth+1}));
-ok(r.t==='Calories'&&/2,\d{3}/.test(r.hero)&&r.svg&&r.st===3&&!r.ov,W+': sheet with hero, chart, 3 stats: '+r.hero.replace(/\s+/g,' '));
-ok(r.hist.length===24&&!r.hist.some(x=>/900/.test(x))&&/out 2,\d{3}/.test(r.hist[0]),W+': history leaves today out, shows active: '+r.hist[0]);
+const r=await p.evaluate(()=>({t:$('hmTitle').textContent,per:[...document.querySelectorAll('#hmBody [data-cp]')].map(x=>x.textContent).join(','),net:document.querySelector('.cal-net').innerText.replace(/\s+/g,' '),io:document.querySelector('.cal-io').innerText.replace(/\s+/g,' '),rows:[...document.querySelectorAll('#hmBody .cal-r')].map(x=>x.innerText.replace(/\s+/g,' ')),ov:document.querySelector('#hmModal .sheet').scrollWidth>document.querySelector('#hmModal .sheet').clientWidth+1}));
+ok(r.t==='Calories'&&r.per==='Day,Week,Month,All'&&/Out\s*[\d,]+/.test(r.io)&&/No intake logged|—/.test(r.net+r.io)&&!r.ov,W+': sheet without intake shows burned and the Day / Week / Month / All switch: '+r.net+' | '+r.io);
+ok(r.rows.length>=3&&!r.rows.some(x=>/900/.test(x))&&/out/.test(r.rows[0]),W+': list leaves today out: '+r.rows[0]);
 if(W===390)await p.screenshot({path:'/tmp/rc/kcal.png'});await p.close()}
 ok(!errs.length,'no page errors '+errs.join(' | '));await b.close();console.log(f?f+' FAILED':'all ok');process.exit(f?1:0)})();

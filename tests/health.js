@@ -21,7 +21,7 @@ ok(!/Morning readiness/.test(t)&&/\b\d+ Readiness As planned/.test(t)&&/HRV 53 m
 const n0=p.calls;await p.evaluate(()=>{renderToday();renderToday()});await p.clock.runFor(3000);ok(p.calls===n0,'no new Garmin call within 3 hours');
 await p.evaluate(()=>showView('health'));await p.clock.runFor(800);
 const h=await p.evaluate(()=>[...document.querySelectorAll('#health .hl-list .lr b')].map(b=>b.textContent));
-ok(JSON.stringify(h)==='["Resting HR","HRV","Sleep","Body Battery","Stress","Steps","Body weight"]','Health rows '+JSON.stringify(h));
+ok(JSON.stringify(h)==='["Body weight","Steps","Resting HR","HRV","Sleep","Body Battery","Stress"]','Health rows '+JSON.stringify(h));
 ok(await p.evaluate(()=>document.querySelectorAll('#health .hl-sp svg').length>=5&&!!document.querySelector('#health .hl-hero')),'sparklines and the readiness summary on Health');
 await p.click('#hlRefresh');await p.clock.runFor(1500);ok(p.calls===n0+1,'Refresh forces a new pull');
 ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no overflow at 390');ok(!p.errs.length,'no page errors '+p.errs.join('|'));await p.close();
