@@ -12,7 +12,7 @@ const kpi=await p.evaluate(()=>{const e=document.querySelector('#health .hl-fa')
 if(!withFa){ok(!kpi,W+': no fitness age KPI without data');await p.close();continue}
 ok(kpi&&/Fitness age 23 6 yrs younger/.test(kpi.t)&&kpi.first,W+': KPI on top with the latest value: '+(kpi&&kpi.t));
 const ir=await p.evaluate(()=>{const e=document.querySelector('#health [data-hm="imin"]');return e&&e.innerText.replace(/\s+/g,' ')});
-ok(ir&&/Intensity minutes/.test(ir)&&/\d+ min yesterday/.test(ir)&&/in 7 days/.test(ir)&&!/180/.test(ir),W+': intensity row, today left out: '+ir);
+ok(ir&&/Intensity minutes/.test(ir)&&/\d+ min · \d+ in 7 d/.test(ir)&&!/180/.test(ir),W+': intensity row, today left out: '+ir);
 await p.click('#health .hl-fa');await p.clock.runFor(400);
 let r=await p.evaluate(()=>({t:$('hmTitle').textContent,hero:document.querySelector('.hm-hero').innerText,svg:!!document.querySelector('#hmBody .hm-svg'),hist:[...document.querySelectorAll('#hmBody .hm-hr')].map(x=>x.textContent.replace(/\s+/g,' ')),sum:(document.querySelector('#hmBody .hm-hist summary')||{}).textContent,normal:/normal/.test($('hmBody').textContent),ov:document.querySelector('#hmModal .sheet').scrollWidth>document.querySelector('#hmModal .sheet').clientWidth+1}));
 ok(r.t==='Fitness age'&&/23\.4/.test(r.hero)&&r.svg&&r.hist.length===2&&/2 updates/.test(r.sum)&&/best reachable 21\.0/.test(r.hist[0])&&!r.normal&&!r.ov,W+': fitness age sheet, all updates, no normal line: '+r.hist[0]);
