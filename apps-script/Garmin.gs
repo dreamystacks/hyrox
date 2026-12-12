@@ -25,7 +25,9 @@ const G_TABS = {
   Garmin_Activities: ['athlete', 'activity_id', 'date', 'start_local', 'type', 'name', 'duration_min', 'distance_km', 'avg_hr', 'max_hr', 'calories', 'laps', 'updated_at',
     // v193 (Fred, Nov 20: heart rate per exercise): the watch heart rate stream in 5 s averages, "t0|v,v,..." (t0 = unix seconds)
     'hr5'],
-  Garmin_Raw: ['athlete', 'endpoint', 'fetched_at', 'status', 'json']
+  Garmin_Raw: ['athlete', 'endpoint', 'fetched_at', 'status', 'json'],
+  // v245 (Fred, Dec 12): Garmin fitness age, one row per athlete and Garmin update date (lastUpdated)
+  Garmin_FitnessAge: ['athlete', 'date', 'fitness_age', 'achievable_age', 'chrono_age', 'updated_at']
 };
 
 function garminSetup() {
@@ -81,6 +83,7 @@ function gPullAthlete(who, key) {
   const days = []; for (let i = G_DAYS - 1; i >= 0; i--) days.push(gDay(new Date(now.getTime() - i * 864e5)));
   const a = days[0], b = days[days.length - 1];
   gUpsert('Garmin_Daily', gDailyRows(who, tok, days, stamp), r => r[0] + '|' + r[1]);
+  try { gFitAgeSave(who, [gFitAge(who, tok, b)], stamp); } catch (e) { gRaw(who, 'fitness age', 'error', String(e && e.message || e)); }
   const acts = gGet(who, tok, '/activitylist-service/activities/search/activities', { start: 0, limit: 20, startDate: a, endDate: b });
   const list = Array.isArray(acts) ? acts : (acts && (acts.activityList || acts.activities || acts.data)) || [];
   // v193: the FIT file is read once per activity (laps and the heart rate stream); an activity that already has its stream is skipped
@@ -120,6 +123,33 @@ function gDailyRows(who, tok, days, stamp) {
       gNum(im, ['moderate']), gNum(im, ['vigorous']),
       gNum(s && s.respiration, ['avgValue']), need && typeof need.actual === 'number' ? need.actual : ''];
   }).filter(r => r.some((v, i) => i > 1 && i !== 14 && v !== '' && v !== null)); // days before the watch was worn come back empty
+}
+
+// v245: Garmin fitness age for a date. The answer carries lastUpdated (the day Garmin last recomputed it), which is the row date.
+function gFitAge(who, tok, day) {
+  const j = gGet(who, tok, '/fitnessage-service/fitnessage/v2/' + day);
+  if (!j || typeof j.fitnessAge !== 'number') return null;
+  const r1 = v => typeof v === 'number' ? Math.round(v * 10) / 10 : '';
+  return { date: String(j.lastUpdated || day).slice(0, 10), age: r1(j.fitnessAge), best: r1(j.achievableFitnessAge), chrono: typeof j.chronologicalAge === 'number' ? j.chronologicalAge : '' };
+}
+function gFitAgeSave(who, list, stamp) {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  if (!ss.getSheetByName('Garmin_FitnessAge')) { const sh = ss.insertSheet('Garmin_FitnessAge'), h = G_TABS.Garmin_FitnessAge; sh.getRange(1, 1, 1, h.length).setValues([h]).setFontWeight('bold'); sh.setFrozenRows(1); }
+  const seen = {}, rows = list.filter(x => x && !seen[x.date] && (seen[x.date] = 1)).map(x => [who, x.date, x.age, x.best, x.chrono, stamp]);
+  gUpsert('Garmin_FitnessAge', rows, r => r[0] + '|' + r[1]);
+}
+// v245: run once by hand (select garminFitnessAgeBackfill, Run). Asks Garmin for the fitness age as of every week back two years.
+// If Garmin keeps history, each lastUpdated date becomes a row; if it only knows today's value, one row is written.
+function garminFitnessAgeBackfill() {
+  const props = PropertiesService.getScriptProperties().getProperties(), now = new Date(), stamp = now.toISOString();
+  Object.keys(props).filter(k => /^GARMIN_KEY_/.test(k)).forEach(k => {
+    const who = k.slice(11).toLowerCase(), tok = gToken(who, props[k].trim()), out = [];
+    G_QUIET = true;
+    try { for (let w = 0; w <= 104; w++) { const x = gFitAge(who, tok, gDay(new Date(now.getTime() - w * 7 * 864e5))); if (x) out.push(x); } }
+    finally { G_QUIET = false; }
+    gFitAgeSave(who, out, stamp);
+    gRaw(who, 'fitness age backfill', 'ok', JSON.stringify(out));
+  });
 }
 
 // v188: run once by hand (select garminBackfill, Run). Pulls the last G_BACK days for every athlete with a key,
@@ -341,5 +371,8 @@ function garminForApp(who) {
   const ss = SpreadsheetApp.openById(SHEET_ID), since = gDay(new Date(Date.now() - 7 * 864e5)); // v155 (Fred, Nov 17): a forgotten sim can be imported up to 7 days later
   const read = tab => { const sh = ss.getSheetByName(tab); if (!sh || sh.getLastRow() < 2) return []; const head = G_TABS[tab]; return sh.getRange(2, 1, sh.getLastRow() - 1, head.length).getDisplayValues().map(r => Object.fromEntries(head.map((h, i) => [h, r[i]]))).filter(r => r.athlete === who && r.date >= since); };
   const acts = read('Garmin_Activities').map(r => ({ id: r.activity_id, date: r.date, start: r.start_local, type: r.type, name: r.name, min: +r.duration_min || 0, km: +r.distance_km || 0, hr: +r.avg_hr || 0, max: +r.max_hr || 0, cal: +r.calories || 0, laps: r.laps ? JSON.parse(r.laps) : [], hr5: r.hr5 || '' })).sort((a, b) => b.start.localeCompare(a.start));
-  return { ok: true, activities: acts, daily: read('Garmin_Daily') };
+  // v245: every fitness age row of this athlete (a few per year), not only the last 7 days
+  const fsh = ss.getSheetByName('Garmin_FitnessAge'), FH = G_TABS.Garmin_FitnessAge;
+  const fage = fsh && fsh.getLastRow() > 1 ? fsh.getRange(2, 1, fsh.getLastRow() - 1, FH.length).getDisplayValues().filter(r => r[0] === who).map(r => ({ date: r[1], age: +r[2], best: +r[3] || null, chrono: +r[4] || null })).filter(x => x.age > 0) : [];
+  return { ok: true, activities: acts, daily: read('Garmin_Daily'), fage };
 }
