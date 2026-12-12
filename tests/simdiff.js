@@ -10,7 +10,7 @@ const r=await p.evaluate(([a,c])=>{const x=simParse(a),y=simParse(c);return simS
 ok(r.mix&&!r.scale&&/8 stations vs 4/.test(r.why.join()),'different stations: compared on what both share, not scaled');
 await p.click('#today [data-simcmp]');await p.waitForTimeout(1200);
 const t=await p.evaluate(()=>document.querySelector('#simCmpModal').innerText);
-ok(!/% faster|% slower/.test(t),'no raw percent in the sheet');ok(/on what both sims share/.test(t)&&/Totals are not compared/.test(t),'sheet says what is compared');ok(!/Sim total/.test(t.split('Race projection')[0]),'no total row');
+ok(!/% faster|% slower/.test(t),'no raw percent in the sheet');ok(/First (full sim|sim in this format)/.test(t)&&/vs your 1:25 goal splits/.test(t)&&!/Slower than|Faster than/.test(t),'v256: different format is not compared, goal splits instead');ok(!/Sim total/.test(t.split('Race projection')[0]),'no total row');
 const O={...A,id:'1792865850278',date:'2026-10-24',week:4,stations:'SkiErg 2:12 · Sled push 1:20 · Sled pull 2:07 · Burpee broad jumps 2:19',notes:'Sim week 4 · total 32:25\nRuns: 5:22 / 5:58 / 6:20 / 6:44\nLoads (lb): Sled push 250 (1/1) · Sled pull 170 (1/1)'};
 await p.evaluate(o=>{const L=getLogs();L.push(o);localStorage.setItem('hrx_fred_logs_v2',JSON.stringify(L))},O);
 const pv=await p.evaluate(()=>simPrev(getLogs().find(x=>x.id==='1795400000000'),'fred').id);ok(pv==='1792865850278','picks the older sim with the exact same stations over the newer 8 station one');

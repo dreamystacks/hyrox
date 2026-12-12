@@ -36,7 +36,7 @@ await p.close();
 p=await open('2026-10-24T14:30:00',[]);
 await p.evaluate(()=>openFinish({date:'2026-10-24',session:'Sat: HYROX sim',duration:40,distance:4,stations:'SkiErg 2:12 · Sled push 1:20',notes:'Sim week 4 · total 32:25\nRuns: 5:22 / 5:58 / 6:20 / 6:29'}));await p.click('#finish [data-fr="9"]');await p.click('#finSave');await p.clock.runFor(1500);
 ok(await p.locator('#simCmpModal').evaluate(e=>e.classList.contains('show')),'saving a sim opens the report');
-ok(/First sim to compare with/.test(await p.locator('#simCmpBody').innerText()),'no earlier sim: says it is the first');
+ok(/No earlier sim in the same format/.test(await p.locator('#simCmpBody').innerText()),'no earlier sim: says it is the first');
 await p.close();
 // v120 like for like: a sim with other mat distances and a heavier sled is scaled to race distance, and the goal variance shows
 {const W3b={...W3,notes:W3.notes.replace('Sled push 250','Sled push 290')+'\nLane: 16 m and 12 m · Sled push 2 × 16 m = 32 m · Sled pull 2 × 16 m = 32 m · Burpee broad jumps 3 × 16 m = 48 m'};
