@@ -14,11 +14,11 @@ ok(kpi&&/Fitness age 23 6 yrs younger/.test(kpi.t)&&kpi.first,W+': KPI on top wi
 const ir=await p.evaluate(()=>{const e=document.querySelector('#health [data-hm="imin"]');return e&&e.innerText.replace(/\s+/g,' ')});
 ok(ir&&/Intensity minutes/.test(ir)&&/\d+ min · \d+ in 7 d/.test(ir)&&!/180/.test(ir),W+': intensity row, today left out: '+ir);
 await p.click('#health .hl-fa');await p.clock.runFor(400);
-let r=await p.evaluate(()=>({t:$('hmTitle').textContent,hero:document.querySelector('.hm-hero').innerText,svg:!!document.querySelector('#hmBody .hm-svg'),hist:[...document.querySelectorAll('#hmBody .hm-hr')].map(x=>x.textContent.replace(/\s+/g,' ')),sum:(document.querySelector('#hmBody .hm-hist summary')||{}).textContent,normal:/normal/.test($('hmBody').textContent),ov:document.querySelector('#hmModal .sheet').scrollWidth>document.querySelector('#hmModal .sheet').clientWidth+1}));
-ok(r.t==='Fitness age'&&/23\.4/.test(r.hero)&&r.svg&&r.hist.length===2&&/2 updates/.test(r.sum)&&/best reachable 21\.0/.test(r.hist[0])&&!r.normal&&!r.ov,W+': fitness age sheet, all updates, no normal line: '+r.hist[0]);
+let r=await p.evaluate(()=>({t:$('hmTitle').textContent,hero:document.querySelector('#hmBody .cal-net').innerText+' '+document.querySelector('#hmBody .cal-pn').innerText,svg:!!document.querySelector('#hmBody .cal-svg'),hist:[...document.querySelectorAll('#hmBody .cal-r')].map(x=>x.textContent.replace(/\s+/g,' ')),sum:(document.querySelector('#hmBody .hm-hist summary')||{}).textContent,normal:/normal/.test($('hmBody').textContent),ov:document.querySelector('#hmModal .sheet').scrollWidth>document.querySelector('#hmModal .sheet').clientWidth+1}));
+ok(r.t==='Fitness age'&&r.svg&&r.hist.length===2&&/23\.4/.test(r.hist[0])&&/2 updates/.test(r.hero)&&/best reachable 21\.0/.test(r.hist[0])&&!r.normal&&!r.ov,W+': fitness age sheet, all updates, no normal line: '+r.hist[0]);
 if(W===390)await p.screenshot({path:'/tmp/rc/fage-sheet.png'});
-await p.evaluate(()=>$('hmModal').classList.remove('show'));await p.click('#health [data-hm="imin"]');await p.clock.runFor(400);
-r=await p.evaluate(()=>({t:$('hmTitle').textContent,hist:[...document.querySelectorAll('#hmBody .hm-hr')].map(x=>x.textContent.replace(/\s+/g,' '))}));
+await p.evaluate(()=>$('hmModal').classList.remove('show'));await p.click('#health [data-hm="imin"]');await p.clock.runFor(400);await p.click('[data-cp="a"]');await p.clock.runFor(200);
+r=await p.evaluate(()=>({t:$('hmTitle').textContent,hist:[...document.querySelectorAll('#hmBody .cal-r')].map(x=>x.textContent.replace(/\s+/g,' '))}));
 ok(r.t==='Intensity minutes'&&r.hist.length===25&&/vigorous/.test(r.hist[0])&&!r.hist.some(x=>/180/.test(x)),W+': intensity sheet with vigorous, today out: '+r.hist[0]);
 if(W===390){await p.evaluate(()=>$('hmModal').classList.remove('show'));await p.screenshot({path:'/tmp/rc/fage-health.png'})}
 await p.close()}}

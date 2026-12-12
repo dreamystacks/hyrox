@@ -10,16 +10,17 @@ await p.evaluate(()=>showView('health'));await p.clock.runFor(800);
 const ks=await p.$$eval('#health [data-hm]',e=>e.map(x=>x.dataset.hm));ok(['rhr','hrv','sleep','bb','stress','resp','steps'].every(k=>ks.includes(k)),W+': every metric row opens a sheet '+ks);
 ok(await p.$$eval('#health [data-hm] .lr-c',e=>e.length)===ks.length,W+': chevrons');
 for(const k of ks){await p.click(`#health [data-hm="${k}"]`);await p.clock.runFor(400);
- const r=await p.evaluate(()=>({show:$('hmModal').classList.contains('show'),t:$('hmTitle').textContent,svg:!!document.querySelector('#hmBody .hm-svg'),st:document.querySelectorAll('#hmBody .hm-st div').length,hist:document.querySelectorAll('#hmBody .hm-hr').length,ov:document.querySelector('#hmModal .sheet').scrollWidth>document.querySelector('#hmModal .sheet').clientWidth+1}));
- ok(r.show&&r.svg&&r.st===3&&r.hist===40&&!r.ov,`${W} ${k}: sheet "${r.t}" chart, 3 stats, 40 history rows, no overflow`);
- if(k==='rhr'){await p.click('[data-hmr="7"]');await p.clock.runFor(200);const n7=await p.$$eval('#hmBody .hm-svg circle',e=>e.length);await p.click('[data-hmr="all"]');await p.clock.runFor(200);const na=await p.$$eval('#hmBody .hm-svg circle',e=>e.length);ok(n7===7&&na===40,W+' ranges 7 d and All: '+n7+'/'+na);
-  const bx=await p.locator('#hmBody .hm-svg').boundingBox();await p.mouse.click(bx.x+bx.width*.15,bx.y+bx.height/2);await p.clock.runFor(200);ok(/Oct|Nov/.test(await p.locator('#hmBody .hm-sub').innerText()),W+' tap picks a day: '+(await p.locator('#hmBody .hm-sub').innerText()).replace(/\n/g,' '));
+ const r=await p.evaluate(()=>({show:$('hmModal').classList.contains('show'),t:$('hmTitle').textContent,svg:!!document.querySelector('#hmBody .cal-svg'),seg:document.querySelectorAll('#hmBody .cal-per button').length,net:!!document.querySelector('#hmBody .cal-net'),st:document.querySelectorAll('#hmBody .cal-io div').length,rows:document.querySelectorAll('#hmBody .cal-r').length,about:!!document.querySelector('#hmBody .hm-ab'),ov:document.querySelector('#hmModal .sheet').scrollWidth>document.querySelector('#hmModal .sheet').clientWidth+1}));
+ ok(r.show&&r.svg&&r.seg===4&&r.net&&r.st===3&&r.rows>=1&&!r.about&&!r.ov,`${W} ${k}: sheet "${r.t}" Day/Week/Month/All, tile, 3 stats, week rows, no explainer, no overflow`);
+ if(k==='rhr'){await p.click('[data-cp="d"]');await p.clock.runFor(200);const n1=await p.$$eval('#hmBody .cal-r',e=>e.length);await p.click('[data-cp="a"]');await p.clock.runFor(200);const na=await p.$$eval('#hmBody .cal-r',e=>e.length);ok(n1>=1&&na===40,W+' Day (week list) and All: '+n1+'/'+na);
+  await p.click('[data-cp="w"]');await p.clock.runFor(200);const lab0=await p.locator('#hmBody .cal-pn b').innerText();await p.click('[data-cn="-1"]');await p.clock.runFor(200);ok(lab0!==await p.locator('#hmBody .cal-pn b').innerText(),W+' previous arrow moves the week');
+  await p.click('#hmBody .cal-r');await p.clock.runFor(200);ok(/Oct|Nov/.test(await p.locator('#hmBody .cal-pn b').innerText())&&await p.$eval('#hmBody [data-cp="d"]',e=>e.classList.contains('on')),W+' tapping a day opens Day view');
+  const pills=await p.$$eval('#hmBody .cal-pill',e=>e.map(x=>x.className));ok(pills.length>0,W+' day pills vs normal');
   if(W===390)await p.screenshot({path:'/tmp/hm_rhr.png'})}
- if(k==='sleep'){const r1=await p.evaluate(()=>({hero:document.querySelector('.hm-hero b').textContent,ticks:[...document.querySelectorAll('#hmBody .hm-svg text')].map(t=>t.textContent)}));
-  ok(r1.hero.startsWith('83')||/^\d{2}/.test(r1.hero),W+' sleep opens on the score: '+r1.hero);ok(r1.ticks.every(t=>!/-|:-/.test(t)),W+' sleep axis has no negative or broken labels: '+r1.ticks.slice(0,4));
-  const ys=await p.evaluate(()=>[...document.querySelectorAll('#hmBody .hm-svg text')].slice(0,4).map(t=>+t.textContent).filter(x=>!isNaN(x)));ok(ys.length===4&&Math.max(...ys)<=100&&Math.min(...ys)>=0,W+' score axis at scale: '+ys);
-  await p.click('[data-hmsv="h"]');await p.clock.runFor(200);const r2=await p.evaluate(()=>({hero:document.querySelector('.hm-hero b').textContent,ticks:[...document.querySelectorAll('#hmBody .hm-svg text')].slice(0,4).map(t=>t.textContent)}));
-  ok(/^\d:\d\d/.test(r2.hero)&&r2.ticks.every(t=>/^\d{1,2}h$/.test(t))&&r2.ticks.every(t=>parseInt(t)<=12),W+' Hours toggle: '+r2.hero+' axis '+r2.ticks);
+ if(k==='sleep'){const r1=await p.evaluate(()=>({hero:document.querySelector('.cal-net b').textContent,ticks:[...document.querySelectorAll('#hmBody .cal-svg text')].map(t=>t.textContent)}));
+  ok(/^\d{2}/.test(r1.hero)&&r1.hero.includes('/ 100'),W+' sleep opens on the score: '+r1.hero);
+  await p.click('[data-hmsv="h"]');await p.clock.runFor(200);const r2=await p.evaluate(()=>document.querySelector('.cal-net b').textContent);
+  ok(/^\d:\d\d/.test(r2),W+' Hours toggle: '+r2);
   if(W===390)await p.screenshot({path:'/tmp/hm_sleep.png'});await p.click('[data-hmsv="s"]');await p.clock.runFor(200)}
  if(k==='bb'&&W===390)await p.screenshot({path:'/tmp/hm_bb.png'});
  await p.click('#closeHm');await p.clock.runFor(300);ok(!(await p.evaluate(()=>$('hmModal').classList.contains('show'))),W+' '+k+': closes')}

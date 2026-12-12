@@ -36,8 +36,8 @@ ok(/All time/.test(r.lab)&&/In\s*[\d,]+/.test(r.io)&&!r.ov,W+': All view: '+r.la
 await p.click('[data-cp="w"]');await p.clock.runFor(200);await p.click('[data-cv="t"]');await p.clock.runFor(200);r=await cs();
 ok(/Under target|Over target/.test(r.txt),W+': vs target toggle recolours the legend');
 await p.evaluate(()=>$('hmModal').classList.remove('show'));await p.click('#health [data-hm="pro"]');await p.clock.runFor(400);
-r=await p.evaluate(()=>({t:$('hmTitle').textContent,body:$('hmBody').textContent,hist:[...document.querySelectorAll('#hmBody .hm-hr')].map(x=>x.textContent.replace(/\s+/g,' '))}));
-ok(r.t==='Protein'&&/−11 g vs goal|−11 vs goal/.test(r.body)&&/Goal 150/.test(r.body)&&/carbs 263 g · fat 111 g/.test(r.hist[0]),W+': protein sheet with the 150 g goal line and macros: '+r.hist[0]);
+r=await p.evaluate(()=>({t:$('hmTitle').textContent,body:$('hmBody').textContent,hist:[...document.querySelectorAll('#hmBody .cal-r')].map(x=>x.textContent.replace(/\s+/g,' '))}));
+ok(r.t==='Protein'&&/vs goal/.test(r.body)&&/−11$/.test(r.hist[0])&&/Goal\s*150/.test(r.body)&&/carbs 263 g · fat 111 g/.test(r.hist[0]),W+': protein sheet with the 150 g goal line and macros: '+r.hist[0]);
 if(W===390){await p.evaluate(()=>$('hmModal').classList.remove('show'));await p.evaluate(()=>window.scrollTo(0,400));await p.screenshot({path:'/tmp/rc/nut-health.png'})}
 await p.close()}}
 ok(!errs.length,'no page errors '+errs.join(' | '));await b.close();console.log(f?f+' FAILED':'all ok');process.exit(f?1:0)})();
