@@ -357,6 +357,20 @@ function gRaw(who, endpoint, status, json) {
   if (i >= 0) sh.getRange(i + 2, 1, 1, 5).setValues(vals); else sh.appendRow(vals[0]);
 }
 
+// v246 (Fred, Dec 12): meals and macros logged in Claude Duet land in Nutrition_Daily (written by Duet, not by this script).
+// The app gets the last 180 days of that athlete's rows. Columns are read by header name so Duet can add columns.
+function gNut(who) {
+  const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName('Nutrition_Daily');
+  if (!sh || sh.getLastRow() < 2) return [];
+  const v = sh.getRange(1, 1, sh.getLastRow(), sh.getLastColumn()).getDisplayValues(), h = v[0].map(x => String(x).trim().toLowerCase());
+  const since = gDay(new Date(Date.now() - 180 * 864e5)), n = x => { const t = String(x || '').replace(',', '.').trim(); return t === '' || isNaN(+t) ? null : +t; };
+  const col = k => h.indexOf(k);
+  return v.slice(1).filter(r => String(r[col('athlete')]).toLowerCase() === who && String(r[col('date')]) >= since).map(r => ({
+    date: String(r[col('date')]).slice(0, 10), eat: n(r[col('eaten_kcal')]), budget: n(r[col('budget_kcal')]), p: n(r[col('protein_g')]),
+    c: n(r[col('carbs_g')]), f: n(r[col('fat_g')]), burn: n(r[col('burned_kcal')]), net: n(r[col('net_kcal')]), note: col('note') >= 0 ? String(r[col('note')] || '') : ''
+  })).filter(x => x.eat != null);
+}
+
 // v152: called by Code.gs doPost (action 'garmin') when the athlete taps Import from Garmin in the app.
 // Pulls fresh data for that athlete, then returns the last 7 days of activities (with laps) and today's daily row.
 function garminForApp(who) {
@@ -365,7 +379,7 @@ function garminForApp(who) {
   if (!key) {
     // v183: athletes on an Apple Watch get their Health_Daily rows (filled by the HYROX Santé shortcut)
     const hd = typeof healthDaily === 'function' ? healthDaily(who, 21) : [];
-    return hd.length ? { ok: true, source: 'apple', activities: [], daily: hd } : { ok: false, error: 'no_garmin_key' };
+    return hd.length ? { ok: true, source: 'apple', activities: [], daily: hd, nut: gNut(who) } : { ok: false, error: 'no_garmin_key' };
   }
   try { gPullAthlete(who, key.trim()); } catch (err) { return { ok: false, error: 'garmin', detail: String(err && err.message || err).slice(0, 300) }; }
   const ss = SpreadsheetApp.openById(SHEET_ID), since = gDay(new Date(Date.now() - 7 * 864e5)); // v155 (Fred, Nov 17): a forgotten sim can be imported up to 7 days later
@@ -374,5 +388,5 @@ function garminForApp(who) {
   // v245: every fitness age row of this athlete (a few per year), not only the last 7 days
   const fsh = ss.getSheetByName('Garmin_FitnessAge'), FH = G_TABS.Garmin_FitnessAge;
   const fage = fsh && fsh.getLastRow() > 1 ? fsh.getRange(2, 1, fsh.getLastRow() - 1, FH.length).getDisplayValues().filter(r => r[0] === who).map(r => ({ date: r[1], age: +r[2], best: +r[3] || null, chrono: +r[4] || null })).filter(x => x.age > 0) : [];
-  return { ok: true, activities: acts, daily: read('Garmin_Daily'), fage };
+  return { ok: true, activities: acts, daily: read('Garmin_Daily'), fage, nut: gNut(who) };
 }
