@@ -16,7 +16,8 @@ const r=await p.evaluate(()=>({rows:[...document.querySelectorAll('#hmBody .cal-
 console.log(r.rows.join('\n'));
 ok(r.rows.length===4&&/Week 11/.test(r.rows[0])&&/Week 8/.test(r.rows[3])&&!r.ov,W+': All view lists weeks 11 to 8, no overflow');
 ok(/Week 9 .*4\/7 logged/.test(r.rows[2]),W+': week 9 counts only logged days (gaps left out)');
-ok(/weight −1\.2 lb/.test(r.rows[1]),W+': weigh-in change vs the deficit');
+ok(!/Real burn/.test(r.rows[0]),W+': the week in progress gives no real burn');ok(/weight −1\.2 lb/.test(r.rows[1])&&/Real burn ≈ 3,0\d\d a day vs Garmin 2,3\d\d/.test(r.rows[1]),W+': weigh-in change vs the deficit and real burn');
+const rb=await p.evaluate(()=>(document.querySelector('#hmBody .cal-rb')||{}).innerText);console.log(rb);ok(/Real burn from your weigh-ins/.test(rb||'')&&/1 week of data/.test(rb||''),W+': real burn summary');
 await p.click('#hmBody .cal-wh');if(W===390)await p.screenshot({path:'/tmp/rc/calweeks.png',fullPage:false});
-await p.evaluate(()=>document.querySelector('#hmBody .cal-wh').scrollIntoView());await p.clock.runFor(100);if(W===390)await p.screenshot({path:'/tmp/rc/calweeks.png'});await p.close()}
+await p.evaluate(()=>document.querySelector('#hmBody .cal-rb').scrollIntoView());await p.clock.runFor(100);if(W===390)await p.screenshot({path:'/tmp/rc/calweeks.png'});await p.close()}
 ok(!errs.length,'no page errors '+errs.join(' | '));await b.close();console.log(f?f+' FAILED':'all ok');process.exit(f?1:0)})();
