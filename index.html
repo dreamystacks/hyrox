@@ -3086,7 +3086,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-awimp]');i
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&load(AW_PEND(),null))setTimeout(()=>awPoll(true),800)});
 // v248 (Fred, Dec 12: use the empty space left of the sparklines): the text column is as wide as the longest row text, the tag column as wide as the widest tag, the sparkline fills the rest; sparklines are redrawn once at that width
 function hlFit(el){const rows=[...el.querySelectorAll('.hl-list .hl-r')];if(!rows.length||!rows[0].offsetWidth)return;let gw=0;rows.forEach(r=>{const t=r.querySelector('.tg');if(t)gw=Math.max(gw,t.scrollWidth)});el.style.setProperty('--hlt',Math.ceil(gw||40)+'px');
- el.querySelectorAll('.hl-r .hl-sp[data-sk]').forEach(sp=>{const w=Math.floor(sp.clientWidth);if(w<30||+sp.dataset.w===w)return;try{sp.innerHTML=spark(JSON.parse(sp.dataset.sk),{w,h:26});sp.dataset.w=w}catch{}})}
+ const sps=[...el.querySelectorAll('.hl-r .hl-sp[data-sk]')];let mw=1e9;sps.forEach(sp=>{sp.style.width='';sp.style.maxWidth='';const w=Math.floor(sp.clientWidth);if(w>=30)mw=Math.min(mw,w)});if(mw===1e9)return;sps.forEach(sp=>{const w=mw;sp.style.width=w+'px';sp.style.maxWidth=w+'px';sp.style.justifySelf='end';if(+sp.dataset.w===w)return;try{sp.innerHTML=spark(JSON.parse(sp.dataset.sk),{w,h:26});sp.dataset.w=w}catch{}})}
 addEventListener('resize',()=>{const h=$('health');if(h&&h.classList.contains('active'))try{hlFit(h)}catch{}});
 function renderHealthIfOpen(){const h=$('health');if(h&&h.classList.contains('active'))renderHealth()}
 function gdBase(rows,key,n=7){const v=rows.slice(-1-n,-1).map(r=>r[key]).filter(x=>x!=null);return v.length>=2?v.reduce((a,b)=>a+b,0)/v.length:null}
