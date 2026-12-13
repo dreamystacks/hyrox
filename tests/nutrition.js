@@ -34,7 +34,7 @@ ok(/December 2026/.test(r.lab)&&/Deficit|Surplus/.test(r.net)&&r.rows.length>=5&
 await p.click('[data-cp="a"]');await p.clock.runFor(200);r=await cs();
 ok(/All time/.test(r.lab)&&/In\s*[\d,]+/.test(r.io)&&!r.ov,W+': All view: '+r.lab);
 await p.click('[data-cp="w"]');await p.clock.runFor(200);await p.click('[data-cv="t"]');await p.clock.runFor(200);r=await cs();
-ok(/Under target|Over target/.test(r.txt),W+': vs target toggle recolours the legend');
+ok(/Running total vs target/.test(r.txt)&&/target/.test(r.txt),W+': vs target toggle switches the line to the Duet target');
 await p.evaluate(()=>$('hmModal').classList.remove('show'));await p.click('#health [data-hm="pro"]');await p.clock.runFor(400);
 r=await p.evaluate(()=>({t:$('hmTitle').textContent,body:$('hmBody').textContent,hist:[...document.querySelectorAll('#hmBody .cal-r')].map(x=>x.textContent.replace(/\s+/g,' '))}));
 ok(r.t==='Protein'&&/vs goal/.test(r.body)&&/−11$/.test(r.hist[0])&&/Goal\s*150/.test(r.body)&&/carbs 263 g · fat 111 g/.test(r.hist[0]),W+': protein sheet with the 150 g goal line and macros: '+r.hist[0]);
