@@ -6,8 +6,8 @@ const L=[{id:'1',date:'2026-10-03',week:1,session:'Sat: HYROX sim',duration:25,d
 {id:'3',date:'2026-10-17',week:3,session:'Sat: HYROX sim',duration:35,distance:4,stations:'SkiErg 2:15 · Sled push 1:10 · Sled pull 1:47 · Burpee broad jumps 2:29',notes:'Workout 35:00\nSim week 3 · total 33:52\nRuns: 6:13 / 6:31 / 6:36 / 6:48\nLoads (lb): Sled push 250 (1/1) · Sled pull 170 (1/1)\nLane: 16 m and 12 m · Sled push 2 × 12 m = 24 m · Sled pull 2 × 12 m = 24 m · Burpee broad jumps 1 × 16 m + 2 × 12 m = 40 m',updatedAt:'2026-10-17T19:00:00Z',savedAt:'2026-10-17T19:00:00Z'}];localStorage.setItem('hrx_fred_logs_v2',JSON.stringify(L))});
 await p.goto('file://'+path.resolve(__dirname,'../index.html'));await p.click('[data-who=fred]');await p.clock.runFor(5000);await p.evaluate(()=>{showView('bench');document.getElementById('dashStore').hidden=false});await p.clock.runFor(800);
 const t=await p.locator('.card.pj').innerText();let f=0;const ok=(c,m)=>{if(!c){f++;console.log('FAIL',m)}else console.log('ok  ',m)};
-ok(/1:34:43/.test(t),'total 1:34:43 from the seeded sims');
+ok(/1:29:12/.test(t)&&!/Transitions/.test(t)&&/Roxzone is inside each station/.test(t),'v259 total 1:29:12 from the seeded sims, no transitions row (Roxzone inside the stations)');
 ok(/1:10 for 24 m · × 2\.08/.test(t),'gym lane distance scales the sled push (24 m, x 2.08)');
-ok(/RowErg\n4:32/.test(t)&&/Not measured yet/.test(t),'a 0:00 ghost row falls back to the goal time');
+ok(/RowErg\n5:19/.test(t)&&/Not measured yet/.test(t),'a 0:00 ghost row falls back to the goal time');
 ok(/avg 6:32\/km × 8/.test(t),'runs: 1 km laps, average pace x 8');
 ok(!errs.length,'no page errors');console.log(f?f+' failed':'all passed');process.exitCode=f?1:0;await b.close()})();

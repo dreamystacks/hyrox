@@ -19,11 +19,11 @@ ok(await p.locator('.week-nav').isHidden()&&await p.locator('.td-strip').count()
 const h=await p.evaluate(()=>({w:document.querySelector('.pv-w').textContent,ph:document.querySelector('.pv-ph').textContent,bg:getComputedStyle(document.getElementById('seasonBar')).backgroundColor}));
 ok(h.w==='Week 8 / 27'&&h.ph==='Base phase'&&/rgba\(0, 0, 0, 0\)|transparent/.test(h.bg),'header on the ground: Week 8 / 27, Base phase '+JSON.stringify(h));
 const sum=await p.evaluate(()=>{const S=seasonSum(seasonWeeks('fred'));return{S,t:document.querySelector('.pv-sum').textContent}});
-ok(sum.S.pl===35&&sum.S.dn===9&&sum.S.miss===26&&/26%/.test(sum.t)&&!/of 35/.test(sum.t)&&/26 missed/.test(sum.t),'summary counts only ended weeks: 9 of 35, 26%, 26 missed '+sum.t);
+ok(sum.S.pl===37&&sum.S.dn===10&&sum.S.miss===27&&/27%/.test(sum.t)&&/27 missed/.test(sum.t),'v259 summary counts ended weeks plus the passed days of this week: 10 of 37, 27%, 27 missed '+sum.t);
 const cols=await p.evaluate(()=>[...document.querySelectorAll('.pv-stk .sb-wk')].map(c=>[c.querySelectorAll('.sd').length,c.querySelectorAll('.sm').length,c.querySelectorAll('.su').length,c.className.replace('sb-wk ','')]));
 ok(cols.length===27,'27 week columns');
 ok(JSON.stringify(cols[5].slice(0,3))==='[5,0,0]'&&JSON.stringify(cols[6].slice(0,3))==='[4,1,0]','week 6 five done, week 7 four done and one missed '+JSON.stringify(cols.slice(5,7)));
-ok(cols[7][0]===1&&cols[7][1]===0&&cols[7][2]===4&&/cur/.test(cols[7][3]),'current week never shows missed: 1 done, 4 to do (Tue rest stays to do) '+JSON.stringify(cols[7]));
+ok(cols[7][0]===1&&cols[7][1]===1&&cols[7][2]===3&&/cur/.test(cols[7][3]),'v259 current week: 1 done, Tue passed and not done is missed, 3 to do '+JSON.stringify(cols[7]));
 ok(/fut/.test(cols[10][3])&&/fin/.test(cols[26][3]),'future stubs and the Brisbane bar');
 {const t=await p.locator('.pv-fl').innerText(),d=await p.evaluate(()=>raceDays(RACES[0]));ok(t.replace(/\s+/g,' ').trim()===d+' days to Brisbane','countdown above the Brisbane bar: '+t)}
 // stats on the ground
@@ -34,7 +34,7 @@ await p.click('[data-linfo]');await p.clock.runFor(300);
 const li=await p.evaluate(()=>({show:document.getElementById('infoModal').classList.contains('show'),t:document.getElementById('infoTitle').textContent,rows:[...document.querySelectorAll('#infoBody .ld-r')].map(r=>r.innerText.replace(/\s+/g,' '))}));
 ok(li.show&&li.t==='How load works'&&/Mon Legs lift \+ EMOM 70 min × RPE 9 630/.test(li.rows[0])&&li.rows.some(r=>/Run \+ Arms .*still to do/.test(r))&&li.rows.some(r=>/^Thu Hockey/.test(r)),'Load info sheet shows the rule and each day '+JSON.stringify(li.rows));
 await p.click('#closeInfo');await p.clock.runFor(200);
-await p.click('[data-sinfo]');await p.clock.runFor(200);ok(/Sessions done/.test(await p.locator('#infoTitle').textContent())&&/same week counts as done/.test(await p.locator('#infoBody').innerText()),'sessions info explains the count and the make up rule');await p.click('#closeInfo');
+await p.click('[data-sinfo]');await p.clock.runFor(200);ok(/Sessions done/.test(await p.locator('#infoTitle').textContent())&&/Make it up later in the same week/.test(await p.locator('#infoBody').innerText()),'sessions info explains the count and the make up rule');await p.click('#closeInfo');
 // week notes sheet holds the week picker
 await p.click('[data-wknotes]');await p.clock.runFor(300);
 ok(await p.evaluate(()=>document.getElementById('wkModal').classList.contains('show')&&/deload moved/.test(document.getElementById('weekHero').textContent)&&!!document.querySelector('#wkModal #weekJump')),'Week notes opens the week sheet with focus, notes and the week picker');
