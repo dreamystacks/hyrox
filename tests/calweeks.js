@@ -11,6 +11,9 @@ await p.addInitScript(([r,n,bn])=>{localStorage.setItem('hrx_active_athlete','fr
 await p.clock.install({time:new Date('2026-12-12T10:00:00')});await p.goto(URL);await p.clock.runFor(5000);
 await p.evaluate(()=>showView('health'));await p.clock.runFor(800);await p.click('#health [data-hm="cal"]');await p.clock.runFor(400);
 ok(!(await p.$('#hmBody .cal-wk')),W+': no By week block on Week view');
+const cum=await p.evaluate(()=>({st:(document.querySelector('#hmBody .cal-st')||{}).textContent||'',n:document.querySelectorAll('#hmBody .cal-cum circle').length,lg:document.querySelector('#hmBody .hm-lg').textContent}));ok(/behind the 1 lb a week pace · 5 logged days/.test(cum.st)&&cum.n===5&&/Running total/.test(cum.lg)&&/1 lb a week pace/.test(cum.lg),W+': v257 running total vs pace, '+cum.st);
+if(W===390){await p.evaluate(()=>document.querySelector('#hmBody .cal-ch').scrollIntoView());await p.clock.runFor(100);await p.screenshot({path:'/tmp/rc/calcum.png'})}
+await p.click('[data-cv="t"]');await p.clock.runFor(200);const tt=await p.evaluate(()=>(document.querySelector('#hmBody .cal-st')||{}).textContent||'');ok(/target/.test(tt),W+': vs target status '+tt);await p.click('[data-cv="b"]');await p.clock.runFor(200);
 await p.click('[data-cp="a"]');await p.clock.runFor(300);
 const r=await p.evaluate(()=>({rows:[...document.querySelectorAll('#hmBody .cal-wk')].map(x=>x.innerText.replace(/\s+/g,' ')),ov:document.querySelector('#hmModal .sheet').scrollWidth>document.querySelector('#hmModal .sheet').clientWidth+1}));
 console.log(r.rows.join('\n'));
