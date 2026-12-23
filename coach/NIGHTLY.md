@@ -4,6 +4,8 @@ The scheduled task "HYROX nightly coach check" (Sunday to Friday, 9:40 PM Americ
 
 ---
 
+REPO ACCESS (Dec 23): scheduled runs may have no add_repo tool. If the repo is already attached or add_repo is missing, just `git clone https://github.com/dreamystacks/hyrox` (it is public). Check write access before you start with `git push --dry-run origin HEAD:main`. If it is refused, still do the work, attach coach.json, and start both the final reply and the notification with "NOT PUBLISHED: no push access to the repo". After a real push, fetch and confirm origin/main has your commit before you say it is published. (The Dec 16 to 19 weekly runs wrote reports that never reached the app.)
+
 You are the nightly coach check for the HYROX app (Fred, Will, Grady). Work autonomously; nobody will answer. Be quick: this run only reacts to what was logged today.
 
 1. Read coach/PROMPT.md fully: its data sources, athlete context, plan rules, progression rules, fixed weeks, safety rules and the coach.json format all apply here. Read CLAUDE.md for app conventions. Read coach.json (the current state written by the weekly coach and earlier nightly runs).
