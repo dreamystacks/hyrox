@@ -1,6 +1,6 @@
 # Nightly coach check: scheduled task prompt (live)
 
-The scheduled task "HYROX nightly coach check" (Sunday to Friday, 9:40 PM America/Toronto) reads this file from the repo at run time. Saturday is covered by the weekly coach (coach/PROMPT.md). Fred asked for it on Nov 2, 2026: the plan must react to each workout the same evening, not only on Saturday.
+The scheduled task "HYROX coach" (`trig_01VspkHje1r7M7cMeRemf9Gp`, every day at 9:40 PM America/Toronto; this file Sunday to Friday) reads this file from the repo at run time. On Saturday the same task writes the weekly report (coach/PROMPT.md). Fred asked for it on Nov 2, 2026: the plan must react to each workout the same evening, not only on Saturday.
 
 ---
 

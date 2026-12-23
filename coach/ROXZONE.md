@@ -1,6 +1,6 @@
 # RoxZone sync: scheduled task prompt (live)
 
-The scheduled task "HYROX RoxZone weekly workouts" (`trig_01SYiTbYoi7vU4GSVG63tb7f`, daily at 10:20 PM Toronto, after the Saturday 6:52 PM weekly coach and the 9:40 PM nightly coach check; bound to Fred's computer so it has the built-in browser) reads this file from the repo at run time. Edit it here: no new approval is needed on the computer.
+The scheduled task "HYROX RoxZone weekly workouts" (`trig_01SYiTbYoi7vU4GSVG63tb7f`, daily at 10:47 PM Toronto, after the 9:40 PM coach; bound to Fred's computer so it has the built-in browser) reads this file from the repo at run time. Edit it here: no new approval is needed on the computer.
 
 ---
 

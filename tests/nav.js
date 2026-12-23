@@ -23,14 +23,14 @@ check('picking Will keeps Settings open and shows a Viewing banner on Coach',awa
 await p.evaluate(()=>{settingsModal.classList.remove('show')});await p.click('#benchSeg .view-pill');
 check('Back to me clears it',await p.evaluate(()=>[viewing(),document.getElementById('benchSeg').textContent]),['fred','']);
 await p.evaluate(()=>{syncCfg=()=>null;});
-check('Next report (Toronto viewer, Wed)',await p.locator('#nextReport').innerText(),'Next report: Sat 6:52 PM');
+check('Next report (Toronto viewer, Wed)',await p.locator('#nextReport').innerText(),'Next report: Sat 9:40 PM');
 check('the line is there even with no report at all',await p.evaluate(()=>[document.querySelector('#coachWrap .cc-head').textContent==='Baseline week',$('nextReport').offsetHeight>0]),[true,true]);
 await p.evaluate(()=>{});await p.context().close();
 p=await open('Australia/Brisbane');await p.click('.bottombar [data-view=bench]');await p.evaluate(()=>{const s=document.getElementById('dashStore');if(s)s.hidden=false});await p.clock.runFor(400);
-check('Next report shown in the viewer\'s own time zone (Brisbane)',await p.locator('#nextReport').innerText(),'Next report: Sun 8:52 AM');await p.context().close();
-p=await open('America/Toronto','2026-10-10T20:00:00-04:00');await p.click('.bottombar [data-view=bench]');await p.evaluate(()=>{const s=document.getElementById('dashStore');if(s)s.hidden=false});await p.clock.runFor(400);
-check('Saturday after 6:52 PM rolls to next Saturday',await p.locator('#nextReport').innerText(),'Next report: Sat 6:52 PM');
-check('...and it is really 6 to 7 days away (Sat 20:00 to next Sat 18:52)',await p.evaluate(()=>{const d=(nextReportAt()-Date.now())/864e5;return d>6.9&&d<7}),true);await p.context().close();
+check('Next report shown in the viewer\'s own time zone (Brisbane)',await p.locator('#nextReport').innerText(),'Next report: Sun 11:40 AM');await p.context().close();
+p=await open('America/Toronto','2026-10-10T22:00:00-04:00');await p.click('.bottombar [data-view=bench]');await p.evaluate(()=>{const s=document.getElementById('dashStore');if(s)s.hidden=false});await p.clock.runFor(400);
+check('Saturday after 9:40 PM rolls to next Saturday',await p.locator('#nextReport').innerText(),'Next report: Sat 9:40 PM');
+check('...and it is really 6 to 7 days away (Sat 22:00 to next Sat 21:40)',await p.evaluate(()=>{const d=(nextReportAt()-Date.now())/864e5;return d>6.9&&d<7}),true);await p.context().close();
 // Guides from Today (Tuesday: a training day, so the card has exercises)
 p=await open('America/Toronto','2026-10-06T10:00:00');
 check('Top bar has the guides button on Today',await p.locator('#tbBook').isVisible(),true);

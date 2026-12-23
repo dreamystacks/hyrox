@@ -1,6 +1,6 @@
 # Weekly AI coach: scheduled task prompt (live)
 
-This file is the live prompt. The scheduled task "HYROX weekly AI coach" (`trig_014ofjxYnXwYGhiNEjs8D3rf`, Saturdays at 6:52 PM America/Toronto, push and email notifications, automatic approval) reads it from the repo at run time. Edit it here, in the same commit as any change to log formats, session names or data.
+This file is the live prompt. The scheduled task "HYROX coach" (`trig_01VspkHje1r7M7cMeRemf9Gp`, every day at 9:40 PM America/Toronto; this file on Saturdays, NIGHTLY.md the other days; push notifications, automatic approval) reads it from the repo at run time. Edit it here, in the same commit as any change to log formats, session names or data.
 
 ---
 
