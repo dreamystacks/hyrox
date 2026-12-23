@@ -14,7 +14,7 @@ ok(pl.every(x=>!x.calf),'no calf raises or extra leg work anywhere');
 const dw=await p.evaluate(()=>[dayWhat('Mon',PLAN[4]),dayWhat('Fri',PLAN[4])]);
 ok(dw[0].what==='3 lifts + EMOM 16′'&&dw[0].areas.join()==='Legs,Core','Monday structure line and badges: '+JSON.stringify(dw[0]));
 ok(dw[1].what==='5 lifts + EMOM 16′'&&dw[1].areas.join()==='Upper,Arms','Friday structure line and badges: '+JSON.stringify(dw[1]));
-const td=await p.locator('#today').innerText();ok(/Hack squat[\s\S]*Cable crunch\s*3×10[\s\S]*EMOM 16′/.test(td),'Today Monday rows: crunch between hack squat and the EMOM');
+const td=await p.locator('#today').innerText();ok(/Hack squat[\s\S]*Cable crunch\s*3 sets of 10[\s\S]*EMOM 16 min/.test(td),'Today Monday rows: crunch between hack squat and the EMOM');
 await p.evaluate(()=>startWorkout(5,0,'2026-10-26'));await p.clock.runFor(600);
 const wo=await p.evaluate(()=>[...document.querySelectorAll('#workout .wo-item')].map(e=>(e.querySelector('b')||{}).textContent));
 ok(JSON.stringify(wo)==='["Trap bar deadlift","Hack squat","Cable crunch","EMOM 16′"]','workout Monday order '+JSON.stringify(wo));

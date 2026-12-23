@@ -40,7 +40,7 @@ check('Guides list rendered',await p.evaluate(()=>document.querySelectorAll('#gu
 await p.click('#guidesBack');await p.clock.runFor(300);
 check('Back returns to Today',await p.evaluate(()=>document.querySelector('.view.active').id),'today');
 // info buttons open the guide modal and leave you where you were
-await p.click('#today .ib >> nth=0');await p.clock.runFor(300);
+await p.click('#today .sbx [data-guide] >> nth=0');await p.clock.runFor(300);
 check('info button opens the guide modal',await p.evaluate(()=>[document.querySelector('#modal').classList.contains('show'),document.querySelector('#modalBody .guide-title')&&document.querySelector('#modalBody .guide-title').textContent.length>0]),[true,true]);
 await p.click('#closeModal');await p.clock.runFor(300);
 check('closing it returns to Today',await p.evaluate(()=>[document.querySelector('.view.active').id,document.querySelector('#modal').classList.contains('show')]),['today',false]);

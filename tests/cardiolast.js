@@ -12,7 +12,7 @@ const r=await p.evaluate(()=>{const it=w=>sessionItems('Tue',rawFor(PLAN[w-1],'t
 ok(r.f11!=='run'&&r.l11==='run','week 11: arms first, run intervals last');ok(r.f10==='run','week 10 keeps the run first');
 ok(r.l14.keys[0]==='run'&&!!r.l14.legs,'week 14: the legs block stays on the run item, now last');
 ok(/^Arms · /.test(r.sub11)&&/ · Arms$/.test(r.sub10),'subtitle follows the order: '+r.sub11+' / '+r.sub10);
-const txt=await p.evaluate(()=>document.querySelector('#today .td-session').innerText);const a=txt.indexOf('Lateral'),run=txt.indexOf('Run intervals');
+const txt=await p.evaluate(()=>document.querySelector('#today .td-session').innerText);const a=txt.indexOf('Lateral'),run=txt.indexOf('Intervals at');
 ok(a>0&&run>a,'Today card lists the arms before the run');
 await p.evaluate(()=>document.querySelector('#today [data-start], #today .start-btn').click());await p.clock.runFor(800);
 const wo=await p.evaluate(()=>document.querySelector('#workout').innerText);ok(wo.indexOf('Lateral')>0&&wo.search(/Run intervals/)>wo.indexOf('Lateral'),'workout mode: arms first, run last');

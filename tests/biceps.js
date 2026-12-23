@@ -20,7 +20,7 @@ const hm=await p.evaluate(()=>PLAN0.map(w=>[w.week,/hammer curls/.test(w.fri),/h
 ok(hm.filter(x=>x[0]>=9&&x[0]<=23).every(x=>!x[1])&&hm.filter(x=>x[0]>=10&&x[0]<=23).every(x=>x[2])&&!hm[8][2]&&hm[23][1]&&!hm[23][2],'v228: hammer curls on Tuesday weeks 10 to 23, off Friday weeks 9 to 23, week 24 unchanged');
 ok(pl.filter(x=>x[0]>=25).every(x=>!x[2]),'taper weeks 25 to 27 unchanged');
 // Today Friday
-const td=await p.locator('#today').innerText();ok(/Bayesian cable curls\s*3×10-12/.test(td)&&/Hammer curls\s*3×10-12/.test(td),'Today Friday rows show both curls');
+const td=await p.locator('#today').innerText();ok(/Bayesian cable curls\s*3 sets of 10 to 12/.test(td)&&/Hammer curls\s*3 sets of 10 to 12/.test(td),'Today Friday rows show both curls');
 // Plan card
 await p.evaluate(()=>{currentWeek=4;showView('plan')});await p.clock.runFor(400);
 const fr=await p.locator('.day-card[data-day=Fri]').evaluate(c=>c.textContent);ok(/6 lifts \+ EMOM 12′/.test(fr),'Plan Friday sheet structure line: 6 lifts + EMOM 12′');

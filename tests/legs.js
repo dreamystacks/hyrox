@@ -22,7 +22,7 @@ ok(it.tue.length===5&&it.tue[0][1][2]==='10 burpee broad jumps'&&it.tue[0][1][4]
 ok(it.ws.plan===12&&it.ws.clean==='DB walking lunges 3 x 20 m'&&it.nm==='DB walking lunge','plan weight 12 kg, clean title, Loads name');
 ok(/Lunges/.test(it.sub),'Monday subtitle names Lunges: '+it.sub);
 // Today Monday
-const td=await p.locator('#today .td-session').innerText();ok(/DB walking lunges[\s\S]{0,40}25 lb[\s\S]{0,10}3×20 m/.test(td),'Today Monday row: name, 25 lb, 3×20 m');
+const td=await p.locator('#today .td-session').innerText();ok(/DB walking lunges\s*3 × 20 m\s*25 lb/.test(td),'Today Monday row: name, 25 lb, 3×20 m');
 // workout Monday
 await p.evaluate(()=>startWorkout(7,0,'2026-11-09'));await p.clock.runFor(600);
 const wl=await p.evaluate(()=>{const e=[...document.querySelectorAll('#workout .wo-item.sets')].find(x=>/DB walking/.test(x.innerText));return{v:e.querySelector('[data-wt]').value,ph:!!e.querySelector('.wt-ph'),rows:e.querySelectorAll('.st-r[data-row]').length,t:e.innerText}});

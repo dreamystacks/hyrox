@@ -13,7 +13,7 @@ const d=await p.evaluate(()=>PLAN.map(w=>({n:w.week,t:/Wall ball technique 2 x 1
 ok(d.every(x=>x.t===(x.n>=6&&x.n<=21&&x.n!==7&&x.n!==9&&x.n!==11)),'technique sets on Fridays weeks 6 to 21 only (not week 7, 150 wall balls, v131; weeks 9 and 11 end on them, no finisher, v211, v226)');
 ok(d.every(x=>x.b9===(x.n>=15&&x.n<=21&&x.n!==17))&&d.every(x=>x.l25===(x.n>=15&&x.n<=21)),'9 kg ball and 25 kg lunges in weeks 15 to 21 only');
 ok(await p.evaluate(()=>PLAN0[5].fri.indexOf('technique')<0),'PLAN0 keeps the base plan');
-const td=await p.locator('#today .td-session').innerText();ok(/Hammer curls[\s\S]*Wall ball technique[^|]*?\n[\s\S]{0,20}2×10[\s\S]*EMOM 16′/.test(td)&&!/Adjusted by coach/.test(td),'Today Friday: technique row before the EMOM, no coach badge');
+const td=await p.locator('#today .td-session').innerText();ok(/Hammer curls[\s\S]*Wall ball technique\s*2 sets of 10[\s\S]*EMOM 16 min/.test(td)&&!/Adjusted by coach/.test(td),'Today Friday: technique row before the EMOM, no coach badge');
 await p.evaluate(()=>startWorkout(6,4,'2026-11-06'));await p.clock.runFor(600);
 const wo=await p.evaluate(()=>[...document.querySelectorAll('#workout .wo-item')].map(e=>(e.querySelector('b')||{}).textContent));
 ok(wo.slice(-2).join()==='Wall ball technique,EMOM 16′','workout order ends with technique then EMOM '+JSON.stringify(wo));

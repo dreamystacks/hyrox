@@ -48,13 +48,12 @@ check('Tue eve Up next',await next(p),'Thursday · Hockey');await p.close();
 // Plain missed day (no swap): Today stays on Tuesday, no make up in Up next
 p=await open('2026-10-06T08:00:00',[]);
 check('plain miss default session',await p.locator('.tp-name').innerText(),'Run + Arms');
-check('plain miss open chips (v140)',(await p.locator('.ts-open').innerText()).replace(/\s+/g,' ').trim(),'Still open this week Mon Legs lift + EMOM');
+const pickS=async t=>{await p.click('#today [data-chg]');await p.clock.runFor(300);await p.locator('#pickList .lr',{hasText:t}).first().click();await p.clock.runFor(400)};
 check('v140 caption',await p.locator('.ts-cap').innerText(),'Today · Tuesday');
-await p.click('[data-pickday="0"]');await p.clock.runFor(300);
-check('v140 chip switches the session',await p.locator('.tp-name').innerText(),'Legs lift + EMOM');
+await pickS('Legs lift');
+check('v260 Change switches the session',await p.locator('.tp-name').innerText(),'Legs lift + EMOM');
 check('v140 making up hint',await p.locator('.td-hint').innerText(),'Making up Mon');
-check('v140 back chip',(await p.locator('.ts-chip').first().innerText()).replace(/\s+/g,' ').trim(),'Today Run + Arms');
-await p.click('[data-pickday="1"]');await p.clock.runFor(300);
+await pickS('Run + Arms');
 check('v140 back to today',await p.locator('.tp-name').innerText(),'Run + Arms');
 check('plain miss Up next',await next(p),'Thursday · Hockey');await p.close();
 // Nothing swapped: Up next is tomorrow

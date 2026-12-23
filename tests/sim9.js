@@ -13,7 +13,7 @@ for(const who of ['fred','will']){
  ok(/HALF SIM at race weight Friday/.test(r.notes)&&/Sat Dec 12/.test(r.notes),who+' week 9 notes');
  ok(/^FULL SIM at 85%/.test(r.w11)&&/Dec 12/.test(r.n11)&&r.lock.join()==='true,true',who+' week 11 full sim, both Saturdays locked');
  const td=await p.locator('#today .td-session').innerText();
- ok(/Moved from Sat/.test(td)&&/Full · Stations 1–4/.test(td)&&/Sled push\nFull · 48 m/.test(td)&&/Sled pull\nFull · 48 m/.test(td)&&/Race 1000 m/.test(td)&&/Full · 80 m/.test(td),who+' Today Friday card: full distances, lane rounded sleds');
+ ok(/Moved from Sat/.test(td)&&/4 stations/.test(td)&&/Sled push\s*48 m · race is 50 m/.test(td)&&/Sled pull\s*48 m · race is 50 m/.test(td)&&/SkiErg\s*1000 m/.test(td)&&/Burpee broad jumps\s*80 m/.test(td),who+' Today Friday card: full distances, lane rounded sleds');
  await p.close()}
 const p=await open('fred','2026-12-12T09:00:00');
 const d=await p.evaluate(()=>({sat:PLAN[10].sat,sun:PLAN[10].sun,km:PLAN[10].runKm,segs:simSegments(PLAN[10]).length,td:document.querySelector('#today .td-session')?.innerText||''}));

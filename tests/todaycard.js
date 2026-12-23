@@ -12,8 +12,8 @@ for(const w of [390,360]){const p=await b.newPage({viewport:{width:w,height:844}
  ok(JSON.stringify(d.chips)==='["MonLegs lift + EMOM","TueRun + Arms"]',w+': open sessions as chips '+d.chips);
  ok(/^No game today\? Log a rest day$/.test(d.rest)&&d.fit,w+': rest link, no horizontal scroll');
  await p.click('[data-pickday="1"]');await p.clock.runFor(300);
- const m=await p.evaluate(()=>{const c=document.querySelector('#today .td-session');return{title:c.querySelector('.tp-name').textContent,cap:c.querySelector('.ts-cap').textContent,chips:[...c.querySelectorAll('.ts-chip')].map(x=>x.textContent),list:getComputedStyle(c.querySelector('.exercise-list')).display!=='none',start:!!c.querySelector('[data-start]')}});
+ const m=await p.evaluate(()=>{const c=document.querySelector('#today .td-session');return{title:c.querySelector('.tp-name').textContent,cap:c.querySelector('.ts-cap').textContent,list:c.querySelectorAll('.sb .exercise').length>=5,start:!!c.querySelector('[data-start]')}});
  ok(m.title==='Run + Arms'&&m.cap==='Today · Thursday'&&m.list&&m.start,w+': a chip switches to that session with its list and Start');
- ok(m.chips[0]==='TodayHockey'&&m.chips.includes('MonLegs lift + EMOM'),w+': back to today chip first '+m.chips);
+ await p.click('#today [data-chg]');await p.clock.runFor(300);ok(/Hockey[\s\S]*Edit this session/.test(await p.locator('#pickList').innerText()),w+': Change lists today and Edit this session');
  await p.close()}
 ok(!errs.length,'no page errors '+errs.join(' | '));await b.close();console.log(f?f+' FAILED':'all ok');process.exit(f?1:0)})();

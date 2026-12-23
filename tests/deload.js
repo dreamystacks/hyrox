@@ -17,9 +17,9 @@ ok(pl.all,'every deload week: 3 sets @ 80%, EMOM 12 min at normal loads, 4 inter
 ok(/^4 x 600 m, 90 s rest/.test(pl.tue)&&pl.km===11.4,'week 4 Tuesday 4 x 600 m, run km 11.4 (v119)');
 // Today card
 const td=await p.locator('#today').innerText();
-ok(/Trap bar deadlift\s*240 lb[^\n]*\s*3×5\s*80% of last/.test(td)&&!/Light/.test(td),'Today Monday card: clean name, 3×5 and an 80% of last chip');
+ok(/Trap bar deadlift\s*3 sets of 5 · 80% of last\s*240 lb/.test(td)&&!/Light/.test(td),'Today Monday card: clean name, 3×5 and an 80% of last chip');
 ok(/240 lb/.test(td),'Today load chip: 80% of the last normal 300 lb = 240 lb');
-ok(/EMOM 12′/.test(td),'Today shows EMOM 12′');
+ok(/EMOM 12 min/.test(td),'Today shows EMOM 12′');
 // workout mode
 await p.evaluate(()=>startWorkout(4,0,'2026-10-19'));await p.clock.runFor(600);
 const wo=await p.locator('#workout').innerText();
@@ -37,7 +37,7 @@ await p.evaluate(()=>startWorkout(4,1,'2026-10-20'));await p.clock.runFor(600);
 const lat=await p.evaluate(()=>{const it=[...document.querySelectorAll('#workout .wo-item.sets')].find(e=>/Lateral raises/i.test(e.innerText));return it?it.querySelectorAll('.st-r[data-row]').length:0});
 ok(lat===3,'workout Tuesday: lateral raises 3 sets (deload), got '+lat);await p.close();
 p=await open('2026-10-23T07:00:00',W3);const fr=await p.locator('#today').innerText();
-ok(/Weighted pull-ups\s*3×5\s*80% of last/i.test(fr)&&/EMOM 12′/.test(fr),'Today Friday: weighted pull-ups 3×5 at 80%, EMOM 12′');
+ok(/Weighted pull-ups\s*3 sets of 5 · 80% of last/i.test(fr)&&/EMOM 12 min/.test(fr),'Today Friday: weighted pull-ups 3×5 at 80%, EMOM 12′');
 ok(await p.evaluate(()=>simPct(PLAN[3]))===75,'Saturday week 4 sim at 75%');
 // Plan
 await p.evaluate(()=>{currentWeek=4;showView('plan')});await p.clock.runFor(400);
