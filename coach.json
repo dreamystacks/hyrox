@@ -25,7 +25,7 @@
         {
           "week": 13,
           "day": "Mon",
-          "text": "You are fresh again (8.8 h sleep, Body Battery 100 on Wednesday). Tuesday's run session comes first. If you do this one instead, do it Wednesday, not Friday, so your legs are ready for Saturday's sim, and log the rest left on every EMOM move."
+          "text": "Tuesday's session is done, so this is the only one left from Monday and Tuesday. If there is no hockey Thursday, do it then, in place of the zone 2. If you play hockey, skip it: never on Friday, so your legs are fresh for Saturday's sim. Log the rest left on every EMOM move."
         },
         {
           "week": 13,
@@ -45,7 +45,7 @@
         "bayescurl": 50,
         "wallball": 14,
         "sledpush": 280,
-        "preachcurl": 45
+        "preachcurl": 50
       },
       "unit": "lb",
       "plan": {
@@ -268,5 +268,5 @@
       }
     }
   },
-  "nightly": "2026-12-23T16:13:00Z"
+  "nightly": "2026-12-24T02:45:00Z"
 }
