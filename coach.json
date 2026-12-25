@@ -150,13 +150,13 @@
       "tweaks": [
         {
           "week": 13,
-          "day": "Tue",
-          "text": "5 km tempo at about 6:20/km after the arms; stop if the knee reaches 4/10 and walk it off."
+          "day": "Thu",
+          "text": "If there is no hockey on Christmas Eve, do 30 to 40 min of zone 2 (run, bike or incline walk) at 115 to 134 bpm."
         },
         {
           "week": 13,
-          "day": "Thu",
-          "text": "If there is no hockey on Christmas Eve, do 30 to 40 min of zone 2 (run, bike or incline walk) at 115 to 134 bpm."
+          "day": "Fri",
+          "text": "If the gym is closed on Christmas Day, skip this one and do not move it to Saturday: the half sim is the session to protect. Stop any burpee or wall ball if the knee reaches 4/10."
         }
       ],
       "loads": {
@@ -253,6 +253,10 @@
           "mon": {
             "text": "Back squat 3 x 5. DB walking lunges 10 kg per hand 3 x 24 m. Cable crunch 3x10. EMOM 16 min (4 rounds): 1) sled push 12 m 2) RowErg 200 m 3) farmers 48 m, 2 x 24 kg (race weight, grip) 4) rest",
             "why": "Dec 15 you had 10 s left at 235 lb over 24 m. Your sim push was 330 lb (3:42 for 48 m, about 46 s per 12 m), so one 12 m length at sim weight fits the minute. Lunges are back to 3 sets because the knee was 0/10."
+          },
+          "fri": {
+            "text": "Weighted pull ups 3 x 5, OHP 3 x 5. DB bench 3 x 8.\nThen arms block B: Face pulls 3x15, Bayesian cable curls 3x10-12\nFinisher: EMOM 12 min: 1) SkiErg 200 m 2) 25 wall balls 3) 8 burpee broad jumps 4) row 200 m",
+            "why": "Monday's EMOM ended with 0 s left (RPE 8) and you did the Tuesday session today (RPE 7), so Friday is 3 rounds instead of 5 to keep your legs for Saturday's half sim."
           }
         }
       },
@@ -268,5 +272,5 @@
       }
     }
   },
-  "nightly": "2026-12-24T02:45:00Z"
+  "nightly": "2026-12-25T02:41:34Z"
 }
