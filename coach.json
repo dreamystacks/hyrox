@@ -1,51 +1,54 @@
 {
-  "generated": "2026-12-20T00:10:00Z",
-  "week": 12,
-  "team": "Light deload week for both: Will finished Monday's EMOM with 10 s left on every move, Fred ran the better intervals (5:43/km average) and is down to 152.9 lb. Neither has logged the Friday session or the half sim, so Christmas week is about showing up, and both start Monday with the same EMOM: one 12 m sled length at sim weight.",
+  "generated": "2026-12-27T02:43:10Z",
+  "week": 13,
+  "team": "A thin Christmas week for both: Will got three planned sessions in (Monday, Tuesday, Friday), Fred two (the 5 km tempo and today's Friday session), and neither has logged the half sim. Both finished today's EMOM with 0 s left, so week 14 brings back a rest minute for Fred and trims the jump in volume for both before Saturday's half sim.",
   "athletes": {
     "fred": {
-      "headline": "Good intervals, but most of the week is missing",
-      "summary": "Deload week, with Monday moved to Wednesday: the 12 min EMOM shows on your watch but has no app log, so there is no squat, lunge or EMOM feel data. The intervals were 3 of the 4 x 1 km at 5:52, 5:37 and 5:39 (RPE 8). Hockey Thursday is only on the watch (81 min), and as of Saturday evening there is no Friday session or half sim, so 3 of 8 core km. Body weight averaged 152.9 lb (154.8 last week, 155.7 the week before), already under the 153 lb end of year checkpoint. Runs are still the biggest gap to 1:25 (6:48/km in the full sim vs 5:53), then lunges, farmers carry and wall balls, which Saturday's half sim trains again. Week 13 holds the 12 m sled push at 280 lb, now 4 rounds, with Monday's lunges cut to 2 sets because you slept 4.6 h and 5.3 h on Dec 17 and 18.",
+      "headline": "Pull ups moved up, EMOM needs its rest minute",
+      "summary": "Two of the week's sessions are logged: Wednesday's 5 km tempo with arms (RPE 7) and today's Friday session (RPE 8), with Monday skipped and no half sim as of Saturday evening. Pull ups went up to 155 lb for 6, 7, 7 at RIR 2, but the 20 min EMOM left 0 s every minute and you wrote it is \"wayy too tough without a rest minute\". I agree: your next Friday EMOM (week 15) is 3 moves plus a rest minute. Week 14 repeats the 12 m sled EMOM on Monday, runs 7 reps instead of 9 on Tuesday, and swaps Friday's 200 m of sled for 100 wall balls, because Saturday's half sim already has both sleds. Runs are still the biggest gap to 1:25 (6:48/km in the full sim vs 5:53), then lunges, farmers carry and wall balls.",
       "strengths": [
-        "Intervals after the arms: 5:52, 5:37, 5:39 (5:43 average), last two reps 2 s apart, heart rate steady at 158 to 160 on every rep.",
-        "Weight trend 155.7, 154.8, 152.9 lb over three weeks: under the 153 lb end of year checkpoint a week early.",
-        "HRV back to BALANCED all week (weekly average 51 to 53) after LOW on Dec 7 to 9."
+        "Pull ups 155 lb for 6, 7, 7 at RIR 2 (150 lb for 5, 6, 6 on Dec 6): clear progress.",
+        "All 20 minutes of today's EMOM done with no rest minute, knee 0/10 in both sessions.",
+        "Recovery is back: sleep 7.9 h, HRV 55 and resting HR 44 today, after 3.4 h and HRV 35 on Christmas."
       ],
       "weaknesses": [
-        "Only one app log all week: the Monday lifts, EMOM feel, hockey, Friday and the half sim are missing, so loads cannot progress and the 4th interval rep was dropped without a note.",
-        "Recovery: sleep 4.6 h and 5.3 h on Dec 17 and 18, Body Battery high 43 then 13 today, resting HR 50 vs about 46.",
-        "Arms at RIR 0 again: preacher curls 45 lb, hammer curls 30 lb, overhead triceps 90 lb (10/8/8). Same loads as last week, so this is a stall."
+        "No logged leg strength session since Dec 7, and the last back squat was Nov 30 (155 lb x 6 at RIR 3+). The 12 m sled EMOM still has no rest left number.",
+        "Run volume: about 5 km so far against a 9 km core target, after 3 km last week. Tempo heart rate climbed from 147 to 166 across the run.",
+        "Arms are stalled near failure: lateral raises 20 lb at RIR 0, hammer curls 30 lb for 8, 9, 8, and the overhead triceps sets were not ticked."
       ],
       "tips": [
-        "Log everything in the app, including hockey and a skipped day (Rest day). Monday's EMOM needs its rest left per move, because that number is the only thing that unlocks the next sled step.",
-        "Weekly deficit check: week 11 (Dec 7 to 13, 7 logged days) averaged 2,271 in vs Garmin 2,491; your weekly average fell 0.95 lb, the logged net predicted only 0.44 lb, so your real burn was about 2,746. Running real burn over weeks 9 to 11 (18 days) is about 2,750 vs Garmin about 2,405, so Garmin reads about 345 low. 1 lb a week needs about 2,250 a day against the real burn. Week 12 is down 1.9 lb so far, but it is a light training week and Friday's log is unclear: trust 2 to 3 weeks.",
-        "Christmas week: you are losing faster than the line (about 0.7 lb a week to Dec 27), so do not cut harder. Eat protein first at parties, take a 30 to 45 min walk the morning after, and have carbs before and after Monday and Saturday. Your biceps grow from protein (about 150 g) and eating near maintenance on lifting days more than from extra sets."
+        "Tomorrow is the zone 2 run, 45 min at 115 to 134 bpm. Do not make up the half sim on Sunday: it would sit right between today's RPE 8 and Monday's legs. The next one is Saturday.",
+        "Wall balls: sit straight down with heels down, ball high under the chin, eyes on one spot on the target. Your technique sets were RIR 3+, so use Friday's sets of 20 to hold that same shape when tired. The ankle rocks from the mobility card help you keep your heels down.",
+        "Weekly deficit check, week 12 (7 logged days): 2,643 in vs Garmin 2,323 burned, so the log predicted a 0.6 lb gain, but the weekly average fell 1.85 lb (154.8 to 152.9). That gives a real burn of 3,566, which is not believable: the last weigh-in was Friday, before the 4,500 and 3,500 days. Running real burn is about 2,980 over 25 logged days, or 2,750 without week 12, vs Garmin around 2,380. You were not in a deficit in week 12. This week averages 155.7 lb against the 153 lb checkpoint, but it includes a 159.0 taken Christmas evening (the three earlier readings average 154.0). 1 lb a week means about 500 a day under your real burn. Judge it on next week's morning weigh-ins."
       ],
       "tweaks": [
         {
-          "week": 13,
-          "day": "Sat",
-          "text": "Do the lighter half sim in the afternoon, with run 1 no faster than 6:30/km (gym closed: the 30 min EMOM from the original plan, easy). If the app still shows low readiness in the morning, tap Lighten today. Skip Monday's and Friday's sessions, do not stack them on the weekend: this sim plus Sunday's zone 2 gives you the 3 sessions planned for the holiday week."
+          "week": 14,
+          "day": "Mon",
+          "text": "Back squat at 165 lb with the bar on the upper back muscles, not on the neck (it hurt on Nov 30). If the rack is taken or the neck hurts, use the leg press again, and log the rest left on every EMOM move."
         },
         {
-          "week": 13,
-          "day": "Thu",
-          "text": "If there is no hockey on Christmas Eve, do 30 to 40 min of zone 2 (run, bike or incline walk) at 115 to 134 bpm."
+          "week": 14,
+          "day": "Fri",
+          "text": "Friday is New Year's Day: use Move to another day and do this session Wednesday, so Friday is rest before Saturday's half sim. If you cannot do it by Wednesday, skip it, do not put it next to the sim."
         }
       ],
       "loads": {
+        "squat": 165,
         "crunch": 65,
         "lunge": 44,
         "dblunge": 35,
         "carry": 53,
-        "lateral": 20,
-        "tricepoh": 90,
-        "facepull": 75,
-        "hammercurl": 30,
-        "bayescurl": 50,
-        "wallball": 14,
         "sledpush": 280,
-        "preachcurl": 50
+        "lateral": 20,
+        "preachcurl": 50,
+        "hammercurl": 30,
+        "tricepoh": 90,
+        "ohp": 115,
+        "dbbench": 60,
+        "facepull": 75,
+        "bayescurl": 50,
+        "wallball": 14
       },
       "unit": "lb",
       "plan": {
@@ -130,50 +133,75 @@
             "text": "Half sim, 75%: 4 x (1 km run + stations 5 to 8 at half volume)",
             "why": "You slept 3.4 h last night (sleep score 31, HRV 35 vs your usual 48, Body Battery high 22): half volume at 75% instead of full volume at 80%, all four 1 km runs kept."
           }
+        },
+        "14": {
+          "mon": {
+            "text": "Back squat 3 x 5. DB walking lunges 15 kg per hand 2 x 24 m. Cable crunch 3x10. EMOM 16 min (4 rounds, nail it first): 1) sled push 12 m 2) RowErg 200 m 3) farmers 48 m, 2 x 24 kg (race weight, grip) 4) rest",
+            "why": "No Monday lifts logged since Dec 7 and no feel yet on the 12 m push at 280 lb: same EMOM until all 4 rounds have 5 s or more left. Lunges stay at 2 sets for the first week back."
+          },
+          "tue": {
+            "text": "7 x 1 km @ race pace of about 5:40/km, 75 s rest\nLegs: 10 burpee broad jumps before rep 2, 24 m sandbag lunges before rep 4\nThen arms block A: Lateral raises 4x12-15, EZ bar preacher curls 4x8-12, hammer curls 3x10-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
+            "why": "You ran 3 km in week 12 and about 5 km this week, so 9 reps is too big a jump. 7 reps is what you did on Dec 1 at 5:33 average; hold 5:40 and keep them even."
+          },
+          "fri": {
+            "text": "Weighted pull ups 3 x 5, OHP 3 x 5. DB bench 3 x 8.\nThen arms block B: Face pulls 3x15, Bayesian cable curls 3x10-12\nWall ball technique 2 x 10.\nStation volume: 100 wall balls for time in sets of 20.\nStation volume: sandbag lunges 48 m with 20 kg in 4 pieces.",
+            "why": "Saturday's sim has both sleds at full volume and today's EMOM left you 0 s at RPE 8: wall balls (7:21 in the full sim) replace the 200 m of sled, and lunges are cut to 48 m."
+          },
+          "runKm": 19
+        },
+        "15": {
+          "fri": {
+            "text": "Weighted pull ups 3 x 5, bench 3 x 5. DB shoulder press machine 3 x 8-12.\nThen arms block B: Face pulls 3x15, Bayesian cable curls 3x10-12\nWall ball technique 2 x 10.\nFinisher: EMOM 20 min: 1) SkiErg 200 m 2) 20 wall balls 3) 8 burpee broad jumps 4) rest",
+            "why": "Dec 26 you had 0 s left every minute and asked for a rest minute: the 4th minute is rest, 20 wall balls instead of 25, 20 min instead of 24. It builds back up once you log 10 s or more."
+          }
         }
       }
     },
     "will": {
-      "headline": "Monday EMOM nailed, rest of deload missed",
-      "summary": "Deload week: Monday's lifts and the 12 min EMOM are done, with 10 s left on the 235 lb sled push over 24 m and on the farmers carry, finished in 12:00 at knee 0/10. Hockey Thursday too (60 min, RPE 7). The Tuesday intervals, Friday and the half sim were not logged, so 0 of 8 core km; body weight averaged 184.2 lb, steady. Your 1:25 gap is wall balls (9:04), burpee broad jumps (7:36) and lunges (7:08). Week 13 moves Monday's sled to your sim weight, 330 lb over one 12 m length, in the same 4 round format as Fred.",
+      "headline": "Best squat yet, now protect the sim",
+      "summary": "Three planned sessions done: Monday (RPE 8), Tuesday (60 min, RPE 7) and today's Friday session (RPE 8), all at knee 0/10. Back squat jumped to 185 lb at RIR 2, but both EMOMs ended with 0 s left and there is no half sim logged as of Saturday evening. Tuesday has no distance, so the app counts 0 km this week. Your 1:25 gap is wall balls (9:04), burpee broad jumps (7:36) and lunges (7:08), so week 14 puts 100 wall balls and a short lunge block on Friday in place of 200 m of sled, with 6 run reps instead of 9.",
       "strengths": [
-        "First EMOM with rest left since Nov 30: 10 s on sled push 235 lb (24 m) and farmers 2 x 24 kg, all 12 minutes, knee 0/10.",
-        "Back squat 125 lb 3/3 at RIR 2 in the deload, with knee 0/10 in both sessions this week.",
-        "The most even runs in last week's full sim (6:45 to 7:34)."
+        "Back squat 185 lb 3/3 at RIR 2, up from 155 lb on Nov 30.",
+        "Knee 0/10 in every session since the full sim, including burpee broad jumps in today's EMOM.",
+        "Both EMOMs finished: 20 min on Monday with sled 235 lb, 12 min today."
       ],
       "weaknesses": [
-        "2 of 5 sessions: no Tuesday run and no half sim, so 0 run km this week.",
-        "Cable crunch 60 lb at RIR 0 and DB walking lunges 20 lb at RIR 1: hold both.",
-        "Wall balls 9:04 and burpee broad jumps 7:36 in the full sim are about 4 minutes of your gap to 1:25."
+        "0 s left on every EMOM move this week, and RIR 0 on assisted pull ups, overhead press, DB bench, Bayesian curls, crunch and DB lunges: hold those loads.",
+        "No run distance logged for a second week, and no half sim since the full sim on Dec 12.",
+        "No weigh-in this week (184.2 lb average last week)."
       ],
       "tips": [
-        "Sunday zone 2 is a session: 45 min at 115 to 134 bpm tomorrow, or a zone 2 bike if the knee is sore.",
-        "Wall balls: break them into sets of 10 from the first rep with 3 breaths between, catch the ball high and sit straight down, and keep your eyes on one spot on the target.",
-        "Christmas is Friday: if the gym is closed, move Friday's session in the app to a free day and keep Wednesday as rest."
+        "Tomorrow: 45 min of zone 2 at 115 to 134 bpm, or a zone 2 bike if the knee is sore. Do not make up the half sim on Sunday.",
+        "Overhead press: you did 100 lb x 10 on every set, but the plan is sets of 5. Go to 105 lb and stop at 5. Assisted pull ups stay at 45 lb of assistance until you finish with 2 reps in reserve.",
+        "Wall balls: sets of 20 on Friday with a short, counted break. Catch the ball high, sit straight down and keep your eyes on one spot. In a race, breaks that stay the same length save more time than one big first set."
       ],
       "tweaks": [
         {
-          "week": 13,
-          "day": "Thu",
-          "text": "If there is no hockey on Christmas Eve, do 30 to 40 min of zone 2 (run, bike or incline walk) at 115 to 134 bpm."
+          "week": 14,
+          "day": "Tue",
+          "text": "Tap Start in the app before the run so the reps, distance and pace are saved. Stop the reps if the knee reaches 4/10."
         },
         {
-          "week": 13,
+          "week": 14,
           "day": "Fri",
-          "text": "If the gym is closed on Christmas Day, skip this one and do not move it to Saturday: the half sim is the session to protect. Stop any burpee or wall ball if the knee reaches 4/10."
+          "text": "Friday is New Year's Day: use Move to another day and do this session Wednesday, so Friday is rest before Saturday's half sim. If you cannot do it by Wednesday, skip it. Stop any lunge or wall ball at 4/10 knee pain."
         }
       ],
       "loads": {
-        "crunch": 60,
-        "carry": 53,
-        "facepull": 50,
-        "hammercurl": 22.5,
-        "wallball": 14,
-        "lateral": 15,
-        "tricepoh": 65,
-        "sledpush": 330,
+        "squat": 195,
         "dblunge": 20,
-        "preachcurl": 45
+        "crunch": 60,
+        "sledpush": 330,
+        "carry": 53,
+        "lateral": 15,
+        "preachcurl": 45,
+        "hammercurl": 22.5,
+        "tricepoh": 65,
+        "ohp": 105,
+        "dbbench": 45,
+        "facepull": 55,
+        "bayescurl": 45,
+        "wallball": 14
       },
       "unit": "lb",
       "plan": {
@@ -262,6 +290,21 @@
             "text": "Weighted pull ups 3 x 5, OHP 3 x 5. DB bench 3 x 8.\nThen arms block B: Face pulls 3x15, Bayesian cable curls 3x10-12\nFinisher: EMOM 12 min: 1) SkiErg 200 m 2) 25 wall balls 3) 8 burpee broad jumps 4) row 200 m",
             "why": "Monday's EMOM ended with 0 s left (RPE 8) and you did the Tuesday session today (RPE 7), so Friday is 3 rounds instead of 5 to keep your legs for Saturday's half sim."
           }
+        },
+        "14": {
+          "mon": {
+            "text": "Back squat 3 x 5. DB walking lunges 10 kg per hand 3 x 24 m. Cable crunch 3x10. EMOM 16 min (4 rounds): 1) sled push 12 m 2) RowErg 200 m 3) farmers 48 m, 2 x 24 kg (race weight, grip) 4) rest",
+            "why": "Monday's 20 min EMOM ended with 0 s left (RPE 8) and it was not this version: one 12 m length at your sim weight, 4 rounds, with a rest minute. DB lunges hold at 20 lb after RIR 0."
+          },
+          "tue": {
+            "text": "6 x 1 km @ race pace of about 6:15/km, 75 s rest\nLegs: 10 burpee broad jumps before rep 2, 10 step ups per leg before rep 4\nThen arms block A: Lateral raises 4x12-15, EZ bar preacher curls 4x8-12, hammer curls 3x10-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
+            "why": "Your last logged intervals are from Dec 8, so 6 reps instead of 9. Burpee broad jumps are back because the knee was 0/10 with them today; step ups stay in place of lunges."
+          },
+          "fri": {
+            "text": "Weighted pull ups 3 x 5, OHP 3 x 5. DB bench 3 x 8.\nThen arms block B: Face pulls 3x15, Bayesian cable curls 3x10-12\nStation volume: 100 wall balls for time in sets of 20.\nStation volume: sandbag lunges 48 m with 20 kg in 4 pieces.",
+            "why": "Wall balls (9:04) and lunges (7:08) are your gap to 1:25, and Saturday's sim already has both sleds at full volume, so the 200 m of sled is out and lunges are cut to 48 m."
+          },
+          "runKm": 18
         }
       },
       "answers": {
@@ -275,6 +318,5 @@
         }
       }
     }
-  },
-  "nightly": "2026-12-26T02:41:08Z"
+  }
 }
