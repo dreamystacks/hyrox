@@ -25,7 +25,7 @@
         {
           "week": 14,
           "day": "Mon",
-          "text": "Back squat at 165 lb with the bar on the upper back muscles, not on the neck (it hurt on Nov 30). If the rack is taken or the neck hurts, use the leg press again, and log the rest left on every EMOM move."
+          "text": "EMOM is 3 rounds after a 4.7 h night; if tonight is short too, squat 155 lb instead of 165. Bar on the upper back muscles, not on the neck (it hurt on Nov 30); leg press if the rack is taken or the neck hurts, and log the rest left on every EMOM move."
         },
         {
           "week": 14,
@@ -136,8 +136,8 @@
         },
         "14": {
           "mon": {
-            "text": "Back squat 3 x 5. DB walking lunges 15 kg per hand 2 x 24 m. Cable crunch 3x10. EMOM 16 min (4 rounds, nail it first): 1) sled push 12 m 2) RowErg 200 m 3) farmers 48 m, 2 x 24 kg (race weight, grip) 4) rest",
-            "why": "No Monday lifts logged since Dec 7 and no feel yet on the 12 m push at 280 lb: same EMOM until all 4 rounds have 5 s or more left. Lunges stay at 2 sets for the first week back."
+            "text": "Back squat 3 x 5. DB walking lunges 15 kg per hand 2 x 24 m. Cable crunch 3x10. EMOM 12 min (3 rounds): 1) sled push 12 m 2) RowErg 200 m 3) farmers 48 m, 2 x 24 kg (race weight, grip) 4) rest",
+            "why": "You slept 4.7 h last night (sleep score 27, HRV 33 vs your usual 49, Body Battery high 26) and rested today: 3 rounds instead of 4, same 12 m push at 280 lb. Lunges stay at 2 sets for the first logged leg lifts since Dec 7."
           },
           "tue": {
             "text": "7 x 1 km @ race pace of about 5:40/km, 75 s rest\nLegs: 10 burpee broad jumps before rep 2, 24 m sandbag lunges before rep 4\nThen arms block A: Lateral raises 4x12-15, EZ bar preacher curls 4x8-12, hammer curls 3x10-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
@@ -318,5 +318,6 @@
         }
       }
     }
-  }
+  },
+  "nightly": "2026-12-28T02:41:24Z"
 }
