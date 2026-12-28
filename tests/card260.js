@@ -7,7 +7,7 @@ for(const W of [390,360]){const p=await b.newPage({viewport:{width:W,height:844}
  await p.clock.install({time:new Date('2026-12-23T10:00:00')});await p.goto(URL);await p.clock.runFor(5000);await p.evaluate(c=>{window.COACH=c;refreshViews()},co);await p.clock.runFor(300);
  const t=await p.locator('#today .td-session').innerText();
  ok(/Tempo run\s*Distance\s*5 km\s*Pace\s*5:50 \/km\s*Breaks\s*None/.test(t),W+': tempo run shows distance, pace and breaks');
- ok(/Lateral raises\s*4 sets of 12 to 15/.test(t)&&!/…|Holiday week:/.test(t),W+': sets in words, nothing cut');
+ ok(/Lateral raises\s*4 × 12-15/.test(t)&&!/…|Holiday week:/.test(t),W+': sets short in one column (v264), nothing cut');
  ok(t.indexOf('Strength')<t.indexOf('Tempo run'),W+': strength before the run');
  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('#today .sbx .exercise')].every(e=>e.scrollWidth<=e.clientWidth+1)),W+': no overflow');
  ok(await p.evaluate(()=>PLAN.every(w=>!sessionItems('Tue',w.tue,w).some(i=>/arms block|sets each/i.test(i.title)))),W+': no run or lift title carries the block heading');
