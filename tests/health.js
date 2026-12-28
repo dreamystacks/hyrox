@@ -20,9 +20,9 @@ const t=await p.evaluate(()=>document.querySelector('#today .rdy').innerText.rep
 ok(!/Morning readiness/.test(t)&&/\b\d+ Readiness As planned/.test(t)&&/HRV 53 ms/.test(t)&&/Sleep 6:12/.test(t)&&/Resting HR 47 bpm/.test(t),'Today readiness shows score, verdict, HRV, sleep and resting HR '+t.slice(0,160));
 const n0=p.calls;await p.evaluate(()=>{renderToday();renderToday()});await p.clock.runFor(3000);ok(p.calls===n0,'no new Garmin call within 3 hours');
 await p.evaluate(()=>showView('health'));await p.clock.runFor(800);
-const h=await p.evaluate(()=>[...document.querySelectorAll('#health .hl-list .lr b')].map(b=>b.textContent));
-ok(JSON.stringify(h)==='["Body weight","Steps","Resting HR","HRV","Sleep","Body Battery","Stress"]','Health rows '+JSON.stringify(h));
-ok(await p.evaluate(()=>document.querySelectorAll('#health .hl-sp svg').length>=5&&!!document.querySelector('#health .hl-hero')),'sparklines and the readiness summary on Health');
+const h=await p.evaluate(()=>[...document.querySelectorAll('#health .hx-sec')].map(b=>b.dataset.hx));
+ok(JSON.stringify(h)==='["recovery","weight","activity"]','v265 Health sections, no Food without Duet data '+JSON.stringify(h));
+ok(await p.evaluate(()=>document.querySelectorAll('#health .hx-m3>span').length===3&&!!document.querySelector('#health .hx-rdy .s-ok')),'v265 score with sleep, HRV and resting HR on Health');
 await p.click('#hlRefresh');await p.clock.runFor(1500);ok(p.calls===n0+1,'Refresh forces a new pull');
 ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no overflow at 390');ok(!p.errs.length,'no page errors '+p.errs.join('|'));await p.close();
 p=await open(BAD);const rb=await p.evaluate(()=>readiness('fred'));ok(rb&&rb.lv==='bad'&&rb.verdict==='Recovery day'&&/zone 2 or mobility/.test(rb.text),'bad night gives Recovery day '+(rb&&rb.score));

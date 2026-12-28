@@ -33,7 +33,7 @@ for(const vw of [390,360]){const p=await open(vw);
 {const p=await open(390,{bw_8:'156.6 lb',bw_8d2:'156.2 lb'});
  const r=await p.evaluate(()=>{const k=[...document.querySelectorAll('#today>*')];const d=document.querySelector('#today .td-bwdone');return{last:k[k.length-1]===d,txt:d&&d.innerText.replace(/\s+/g,' '),due:!!document.querySelector('#today .td-bw')}});
  ok(r.last&&!r.due&&/Weighed in ✓ 156.2 lb/.test(r.txt)&&/−0.4 vs Mon/.test(r.txt),'logged weigh in moves to the bottom, greyed, with the change '+r.txt);
- await p.click('[data-bwopen]');await p.clock.runFor(400);ok(await p.evaluate(()=>document.getElementById('dashModal').classList.contains('show')),'tapping it opens the body weight sheet');await p.close()}
+ await p.click('[data-bwopen]');await p.clock.runFor(400);ok(await p.evaluate(()=>document.querySelector('.hx-tabs [aria-current]').textContent==='Weight'),'v265 tapping it opens the Weight page');await p.close()}
 // a planned day not logged yet in this week: To do row at the top of the list, opens Plan on that day
 {const p=await b.newPage({viewport:{width:390,height:844}});await p.clock.install({time:new Date('2026-11-17T18:00:00')});
  await p.addInitScript(()=>{localStorage.setItem('hrx_active_athlete','fred');localStorage.setItem('hrx_migrated','1');localStorage.setItem('hrx_fred_logs_v2','[]')});await p.goto(URL);await p.clock.runFor(5000);

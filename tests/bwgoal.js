@@ -13,8 +13,8 @@ ok(g.s.st==='on'&&g.s.txt==='On pace','week 7 average 157.0 = on pace');
 await p.evaluate(()=>showView('bench'));await p.clock.runFor(800);
 const tile=await p.locator('[data-dash=bw]').innerText();ok(/On pace/.test(tile),'Progress tile: On pace ('+tile.replace(/\n/g,' | ')+')');
 await p.locator('[data-dash=bw]').click();await p.clock.runFor(600);
-const sh=await p.locator('#dashModal').innerText();ok(/Goal 143\.0 lb\s*by Mar 1/.test(sh)&&/Next 153\.0 by Dec 27/.test(sh)&&/Week 7 average\s*157\.0/.test(sh)&&/14\.0 lb to go/.test(sh),'v213 sheet goal block: goal, checkpoint, weekly average, to go '+sh.slice(0,300).replace(/\s+/g,' '));
-ok(await p.locator('#dashModal .bw-goal').count()===1,'chart has the dashed plan line');
+await p.click('[data-hxr="2"]');await p.clock.runFor(200);const sh=(await p.locator('#health').innerText()).replace(/\s+/g,' ');ok(/7 day average, Nov 12 157\.0 lb Plan this week 157\.0 On plan/.test(sh)&&/Goal 143\.0 by Mar 1/.test(await p.locator('.hx-wtc').textContent()),'v265 Weight page: 7 day average, plan of the week, goal and its date '+sh.slice(0,200));
+ok(await p.locator('#health .bw-goal').count()===1,'chart has the dashed plan line');
 ok(await p.evaluate(()=>document.documentElement.scrollWidth<=390),'no overflow at 390');
 await p.screenshot({path:(process.env.SHOTS||'/tmp')+'/bwgoal.png'});await p.close();
 // behind and too fast

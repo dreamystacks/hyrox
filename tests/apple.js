@@ -24,9 +24,9 @@ ok(r&&!/Body Battery/.test(r.text),'readiness text never mentions Body Battery: 
 const t=await p.evaluate(()=>document.querySelector('#today .rdy').innerText.replace(/\s+/g,' '));
 ok(/Readiness/.test(t)&&/HRV 45 ms/.test(t)&&/Sleep 6:18/.test(t)&&/Resting HR 59 bpm/.test(t)&&!/Garmin/.test(t),'Today readiness block for Will '+t.slice(0,140));
 await p.evaluate(()=>showView('health'));await p.clock.runFor(800);
-const h=await p.evaluate(()=>[...document.querySelectorAll('#health .hl-list .lr b')].map(b=>b.textContent));
-ok(JSON.stringify(h)==='["Resting HR","HRV","Sleep","Respiratory rate","Wrist temperature","Steps","Body weight"]','Health rows '+JSON.stringify(h));
-const ft=await p.evaluate(()=>document.querySelector('#health .hl-foot').innerText);ok(/Apple Health · updated/.test(ft)&&!(await p.evaluate(()=>/Garmin/.test(document.querySelector('#health').innerText))),'Health footer says Apple Health '+ft);
+const h=await p.evaluate(()=>[...document.querySelectorAll('#health .hx-sec')].map(b=>b.dataset.hx));
+ok(JSON.stringify(h)==='["recovery","weight","activity"]','v265 Health sections: no Food without Duet data '+JSON.stringify(h));
+const ft=await p.evaluate(()=>document.querySelector('#health .hl-foot').innerText);ok(/Apple Health, updated/.test(ft)&&!(await p.evaluate(()=>/Garmin/.test(document.querySelector('#health').innerText))),'Health footer says Apple Health '+ft);
 ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no overflow at 390');
 // a Tuesday session saved at 7:42 PM after a 45 min workout
 await p.evaluate(()=>{showView('today');putLog({id:String(new Date(2026,10,20,19,42).getTime()),date:'2026-11-20',session:'Fri: Upper + erg + arms B',duration:45,rpe:7,notes:'Workout 45:00 · 6/6 exercises done',savedAt:new Date(2026,10,20,19,42).toISOString()});refreshViews()});await p.clock.runFor(500);

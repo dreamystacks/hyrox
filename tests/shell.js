@@ -19,10 +19,10 @@ for(const [w,h] of [[390,844],[360,640]]){
  check(w+': v197 glass bar (translucent card, blur), active tab fills with the accent (mint default)',[/\/ 0\.5\d\)$/.test(bar.barBg)&&/blur\(22px\)/.test(bar.bf),bar.actBg==='rgb(16, 176, 122)',bar.acc],[true,true,'#10b07a']);
  check(w+': bar floats above the bottom edge',bar.bottomGap>=10,true);
  await p.click('.bottombar [data-view=health]');await p.clock.runFor(400);
- check(w+': Health opens with title, weight tile and the Garmin note',await p.evaluate(()=>[document.querySelector('.view.active').id,document.getElementById('pgTitle').textContent,!!document.getElementById('hlBw'),document.querySelector('#health .hl-list .lr b').textContent]),['health','Health',true,'Body weight']);
+ check(w+': Health opens with title, weight tile and the Garmin note',await p.evaluate(()=>[document.querySelector('.view.active').id,document.getElementById('pgTitle').textContent,!!document.getElementById('hlBw'),document.querySelectorAll('#health .hx-sec').length]),['health','Health',true,2]);
  await p.click('#hlBw');await p.clock.runFor(500);
- check(w+': the weight tile opens the Body weight sheet over Health',await p.evaluate(()=>[document.getElementById('dashModal').classList.contains('show'),document.getElementById('dashTitle').textContent,document.querySelector('.view.active').id]),[true,'Body weight','health']);
- await p.evaluate(()=>closeDash());
+ check(w+': v265 the weight section opens the Weight page',await p.evaluate(()=>[document.querySelector('.hx-tabs [aria-current]').textContent,document.querySelector('.view.active').id]),['Weight','health']);
+ await p.click('[data-hxback]');
  for(const v of ['plan','bench','today']){await p.click('.bottombar [data-view='+v+']');await p.clock.runFor(300)}
  check(w+': no horizontal overflow',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
  await p.context().close()}
