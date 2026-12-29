@@ -34,12 +34,12 @@
         }
       ],
       "loads": {
-        "squat": 165,
-        "crunch": 65,
+        "squat": 195,
+        "crunch": 70,
         "lunge": 44,
         "dblunge": 35,
         "carry": 53,
-        "sledpush": 280,
+        "sledpush": 325,
         "lateral": 20,
         "preachcurl": 50,
         "hammercurl": 30,
@@ -319,5 +319,5 @@
       }
     }
   },
-  "nightly": "2026-12-28T02:41:24Z"
+  "nightly": "2026-12-29T02:41:34Z"
 }
