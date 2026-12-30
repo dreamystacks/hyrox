@@ -150,6 +150,10 @@
           "runKm": 19
         },
         "15": {
+          "tue": {
+            "text": "5 km tempo at about 5:30/km\nThen arms block A: Lateral raises 4x12-15, EZ bar preacher curls 4x8-12, hammer curls 3x10-12, overhead triceps ext 3x10, hanging leg raises 3x10-12",
+            "why": "Dec 29 you ran 7 x 1 km at 5:12 average against a 5:40 target, last rep fastest (4:51), at RPE 8 with the knee at 0/10. A steady 5 km has no breaks, so 5:30: start there and only speed up in the last km."
+          },
           "fri": {
             "text": "Weighted pull ups 3 x 5, bench 3 x 5. DB shoulder press machine 3 x 8-12.\nThen arms block B: Face pulls 3x15, Bayesian cable curls 3x10-12\nWall ball technique 2 x 10.\nFinisher: EMOM 20 min: 1) SkiErg 200 m 2) 20 wall balls 3) 8 burpee broad jumps 4) rest",
             "why": "Dec 26 you had 0 s left every minute and asked for a rest minute: the 4th minute is rest, 20 wall balls instead of 25, 20 min instead of 24. It builds back up once you log 10 s or more."
@@ -319,5 +323,5 @@
       }
     }
   },
-  "nightly": "2026-12-29T02:41:34Z"
+  "nightly": "2026-12-30T02:41:09Z"
 }
