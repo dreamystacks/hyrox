@@ -30,7 +30,7 @@
         {
           "week": 14,
           "day": "Fri",
-          "text": "Lifts only now, no wall ball or lunge block, so your legs are fresh for Saturday's half sim. Best on Thursday if you have no game (tap Change on Today), then rest Friday; otherwise do it early Friday. Stop every set with 2 reps left."
+          "text": "Lifts only now, no wall ball or lunge block, so your legs are fresh for Saturday's half sim. Do it early Friday and stop every set with 2 reps left. You slept 5.6 h and 4.3 h the last two nights, so sleep comes first: if tonight is under 6 h too, or the gym is closed, skip it and rest."
         }
       ],
       "loads": {
@@ -188,7 +188,7 @@
         {
           "week": 14,
           "day": "Fri",
-          "text": "Friday is New Year's Day: use Move to another day and do this session Wednesday, so Friday is rest before Saturday's half sim. If you cannot do it by Wednesday, skip it. Stop any lunge or wall ball at 4/10 knee pain."
+          "text": "Lifts only now, no wall balls or lunges, so your legs are fresh for Saturday's half sim. Do it early Friday and stop every set with 2 reps left; if you cannot get to the gym on New Year's Day, skip it. Do not make up Tuesday's run on Friday."
         }
       ],
       "loads": {
@@ -305,8 +305,8 @@
             "why": "Your last logged intervals are from Dec 8, so 6 reps instead of 9. Burpee broad jumps are back because the knee was 0/10 with them today; step ups stay in place of lunges."
           },
           "fri": {
-            "text": "Weighted pull ups 3 x 5, OHP 3 x 5. DB bench 3 x 8.\nThen arms block B: Face pulls 3x15, Bayesian cable curls 3x10-12\nStation volume: 100 wall balls for time in sets of 20.\nStation volume: sandbag lunges 48 m with 20 kg in 4 pieces.",
-            "why": "Wall balls (9:04) and lunges (7:08) are your gap to 1:25, and Saturday's sim already has both sleds at full volume, so the 200 m of sled is out and lunges are cut to 48 m."
+            "text": "Weighted pull ups 3 x 5, OHP 3 x 5. DB bench 3 x 8.\nThen arms block B: Face pulls 3x15, Bayesian cable curls 3x10-12",
+            "why": "No Friday session logged by Thursday night, so it now sits the day before Saturday's half sim: lifts only, the 100 wall balls and the 48 m of lunges are out to keep your legs fresh."
           },
           "runKm": 18
         }
@@ -323,5 +323,5 @@
       }
     }
   },
-  "nightly": "2026-12-31T02:41:21Z"
+  "nightly": "2027-01-01T02:41:16Z"
 }
